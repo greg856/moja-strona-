@@ -105,14 +105,14 @@ const PP=()=>[['p_padel',t('Hala pneumatyczna nad kortami padel','Air-supported 
    img: image key from IMG or '' for a placeholder, datePl/dateEn, titlePl/titleEn,
    textPl/textEn, link: external URL or '' if none yet. Newest first. */
 const NEWS=[
- {img:'',datePl:'Data do potwierdzenia',dateEn:'Date to be confirmed',
+ {img:'',datePl:'Wydarzenie branżowe',dateEn:'Industry event',
   titlePl:'Innovate Stadia z partnerami w Liverpoolu — Everton',
   titleEn:'Innovate Stadia with partners in Liverpool — Everton',
-  textPl:'Byliśmy z partnerami Innovate Stadia w Liverpoolu, na Evertonie. Zdjęcie, datę i link do wpisu na LinkedIn uzupełnimy po potwierdzeniu szczegółów.',
-  textEn:'We were in Liverpool, at Everton, with Innovate Stadia partners. The photo, date and link to the LinkedIn post will be added once the details are confirmed.',
+  textPl:'Byliśmy z partnerami Innovate Stadia w Liverpoolu, na Evertonie. Spotkania z partnerami sieci Innovate Stadia to stały element rozwoju naszych projektów w Europie.',
+  textEn:'We were in Liverpool, at Everton, with Innovate Stadia partners. Meetings with partners across the Innovate Stadia network are a regular part of developing our projects in Europe.',
   link:''}
 ];
-const newsCards=()=>`<div class="news-grid">${NEWS.map(n=>`<article class="news-card" data-r><div class="news-photo">${n.img?`<img src="${IMG[n.img]}" alt="${t(n.titlePl,n.titleEn)}" loading="lazy">`:t('Zdjęcie do uzupełnienia','Photo to be added')}</div><div class="news-body"><div class="news-date">${t(n.datePl,n.dateEn)}</div><h3>${t(n.titlePl,n.titleEn)}</h3><p>${t(n.textPl,n.textEn)}</p>${n.link?`<a class="news-link" href="${n.link}" target="_blank" rel="noopener">${t('Zobacz więcej ↗','Read more ↗')}</a>`:`<span class="news-link off">${t('Link do LinkedIn — do uzupełnienia','LinkedIn link — to be added')}</span>`}</div></article>`).join('')}</div>`;
+const newsCards=()=>`<div class="news-grid">${NEWS.map(n=>`<article class="news-card" data-r><div class="news-photo">${n.img?`<img src="${IMG[n.img]}" alt="${t(n.titlePl,n.titleEn)}" loading="lazy">`:t('Innovate Stadia','Innovate Stadia')}</div><div class="news-body"><div class="news-date">${t(n.datePl,n.dateEn)}</div><h3>${t(n.titlePl,n.titleEn)}</h3><p>${t(n.textPl,n.textEn)}</p>${n.link?`<a class="news-link" href="${n.link}" target="_blank" rel="noopener">${t('Zobacz więcej ↗','Read more ↗')}</a>`:''}</div></article>`).join('')}</div>`;
 const P={
 home:()=>`<section class="hero"><div class="hbg" style="background-image:url(${IMG.holo})"></div><div class="hin">
 <span class="eyebrow" data-r>${t('Wyłączny przedstawiciel Innovate Stadia Ltd. w Polsce','Exclusive representative of Innovate Stadia Ltd. in Poland')}</span>
