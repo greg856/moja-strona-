@@ -112,10 +112,10 @@ const NEWS=[
   textEn:'We were in Liverpool with Innovate Stadia partners for the SVB LIVE 2026 conference. The event was held at Hill Dickinson Stadium, Everton\'s new stadium, and opened with an icebreaker reception at Anfield, Liverpool FC\'s stadium. SVB LIVE brought together more than 320 professionals from the sports and live entertainment venue industry. We discussed the future of stadiums and arenas: architecture and design, hospitality, fan experience and the technologies changing sports venues. Meetings with partners across the Innovate Stadia network are a regular part of developing our projects in Europe.',
   link:'https://sportsvenuebusiness.com/2026/10/12/svb-live-2026-brought-the-sports-and-live-entertainment-industry-together-at-hill-dickinson-stadium/'},
  {img:'news_polonia',datePl:'Warszawa',dateEn:'Warsaw',
-  titlePl:'Spotkanie z Polonią Warszawa w Warszawie',
-  titleEn:'Meeting with Polonia Warszawa in Warsaw',
-  textPl:'Spotkaliśmy się w Warszawie z przedstawicielami Polonii Warszawa, aby rozmawiać o koncepcji rozwoju klubu. Polonia Warszawa jako inwestor prywatny planuje budowę małej trybuny oraz całej akademii piłkarskiej. Rozmawialiśmy o tym, jak rozwiązania modułowe i technologia SPS mogą wesprzeć ten projekt — od trybuny po zaplecze akademii. To kolejny krok w rozwoju naszych projektów stadionowych i akademii piłkarskich w Polsce.',
-  textEn:'We met representatives of Polonia Warszawa in Warsaw to discuss the club\'s development concept. As a private investor, Polonia Warszawa is planning to build a small stand and a complete football academy. We discussed how modular solutions and SPS technology can support this project — from the stand to the academy facilities. It is another step in developing our stadium and football academy projects in Poland.',
+  titlePl:'Spotkanie na stadionie Polonii Warszawa',
+  titleEn:'Meeting at the Polonia Warszawa stadium',
+  textPl:'Spotkanie w Warszawie na stadionie Polonii Warszawa.',
+  textEn:'A meeting in Warsaw at the Polonia Warszawa stadium.',
   link:''}
 ];
 const newsCards=()=>`<div class="news-grid">${NEWS.map(n=>`<article class="news-card" data-r><div class="news-photo">${n.img?`<img src="${IMG[n.img]}" alt="${t(n.titlePl,n.titleEn)}" loading="lazy">`:t('Innovate Stadia','Innovate Stadia')}</div><div class="news-body"><div class="news-date">${t(n.datePl,n.dateEn)}</div><h3>${t(n.titlePl,n.titleEn)}</h3><p>${t(n.textPl,n.textEn)}</p>${n.link?`<a class="news-link" href="${n.link}" target="_blank" rel="noopener">${t('Zobacz więcej ↗','Read more ↗')}</a>`:''}</div></article>`).join('')}</div>`;
