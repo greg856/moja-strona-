@@ -114,8 +114,8 @@ const NEWS=[
  {img:'news_polonia',datePl:'Warszawa',dateEn:'Warsaw',
   titlePl:'Spotkanie na stadionie Polonii Warszawa',
   titleEn:'Meeting at the Polonia Warszawa stadium',
-  textPl:'Spotkanie w Warszawie na stadionie Polonii Warszawa.',
-  textEn:'A meeting in Warsaw at the Polonia Warszawa stadium.',
+  textPl:'Dzięki naszym partnerom biznesowym odbyliśmy spotkanie z prezesami klubu na stadionie Polonii Warszawa. Rozmawialiśmy o koncepcji i możliwościach, przedstawiając atuty zespołu Innovate Stadia. Więcej szczegółów wkrótce.',
+  textEn:'Thanks to our business partners, we met with the club\'s presidents at the Polonia Warszawa stadium. We discussed the concept and the possibilities, presenting the strengths of the Innovate Stadia team. More details soon.',
   link:''}
 ];
 const newsCards=()=>`<div class="news-grid">${NEWS.map(n=>`<article class="news-card" data-r><div class="news-photo">${n.img?`<img src="${IMG[n.img]}" alt="${t(n.titlePl,n.titleEn)}" loading="lazy">`:t('Innovate Stadia','Innovate Stadia')}</div><div class="news-body"><div class="news-date">${t(n.datePl,n.dateEn)}</div><h3>${t(n.titlePl,n.titleEn)}</h3><p>${t(n.textPl,n.textEn)}</p>${n.link?`<a class="news-link" href="${n.link}" target="_blank" rel="noopener">${t('Zobacz więcej ↗','Read more ↗')}</a>`:''}</div></article>`).join('')}</div>`;
