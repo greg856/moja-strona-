@@ -93,7 +93,7 @@ footer h4{color:#fff;font:600 .74rem Inter;letter-spacing:.16em;text-transform:u
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 if(window.gsap&&window.ScrollTrigger)document.documentElement.classList.add('ga');
-const IMG={"news_svb": "assets/news_svb_live.svg", "sketch": "assets/sketch.jpg", "holo": "assets/holo.jpg", "hero": "assets/hero.jpg", "dome": "assets/dome.jpg", "arena": "assets/arena.jpg", "render": "assets/render.jpg", "stand": "assets/stand.jpg", "logo": "assets/logo.png", "l_gb": "assets/l_gb.png", "l_tilea": "assets/l_tilea.png", "l_awl": "assets/l_awl.png", "l_is": "assets/l_is.png", "l_aldekon": "assets/l_aldekon.svg", "l_brisk": "assets/l_brisk.svg", "p_night": "assets/p_night.jpg", "p_stand2": "assets/p_stand2.jpg", "p_kiosk": "assets/p_kiosk.jpg", "p_padel": "assets/p_padel.jpg", "p_ice": "assets/p_ice.jpg", "p_pool": "assets/p_pool.jpg", "p_academy_night": "assets/p_academy_night.svg", "p_academy_dome": "assets/p_academy_dome.svg"};
+const IMG={"news_svb": "assets/news_svb_live.svg", "news_polonia": "assets/news_polonia_warszawa.svg", "news_tilea": "assets/news_tilea.svg", "sketch": "assets/sketch.jpg", "holo": "assets/holo.jpg", "hero": "assets/hero.jpg", "dome": "assets/dome.jpg", "arena": "assets/arena.jpg", "render": "assets/render.jpg", "stand": "assets/stand.jpg", "logo": "assets/logo.png", "l_gb": "assets/l_gb.png", "l_tilea": "assets/l_tilea.png", "l_awl": "assets/l_awl.png", "l_is": "assets/l_is.png", "l_aldekon": "assets/l_aldekon.svg", "l_brisk": "assets/l_brisk.svg", "p_night": "assets/p_night.jpg", "p_stand2": "assets/p_stand2.jpg", "p_kiosk": "assets/p_kiosk.jpg", "p_padel": "assets/p_padel.jpg", "p_ice": "assets/p_ice.jpg", "p_pool": "assets/p_pool.jpg", "p_academy_night": "assets/p_academy_night.svg", "p_academy_dome": "assets/p_academy_dome.svg"};
 document.getElementById('lg').src=IMG.logo;
 let L='pl';try{L=localStorage.getItem('l')||((navigator.language||'pl').slice(0,2)==='pl'?'pl':'en')}catch(e){}
 if(L!=='pl'&&L!=='en')L='pl';
@@ -117,7 +117,19 @@ const NEWS=[
   titleEn:'Innovate Stadia at SVB LIVE 2026 in Liverpool — Everton',
   textPl:'Byliśmy z partnerami Innovate Stadia na konferencji SVB LIVE 2026 w Liverpoolu. Wydarzenie odbyło się na Hill Dickinson Stadium, nowym stadionie Evertonu, a rozpoczęło się spotkaniem otwierającym na Anfield, stadionie Liverpool FC. SVB LIVE zgromadziło ponad 320 profesjonalistów z branży obiektów sportowych i rozrywkowych. Rozmawialiśmy o przyszłości stadionów i aren: architekturze i projektowaniu, hospitality, doświadczeniach kibiców oraz technologiach, które zmieniają obiekty sportowe. Spotkania z partnerami sieci Innovate Stadia to stały element rozwoju naszych projektów w Europie.',
   textEn:'We were in Liverpool with Innovate Stadia partners for the SVB LIVE 2026 conference. The event was held at Hill Dickinson Stadium, Everton\'s new stadium, and opened with an icebreaker reception at Anfield, Liverpool FC\'s stadium. SVB LIVE brought together more than 320 professionals from the sports and live entertainment venue industry. We discussed the future of stadiums and arenas: architecture and design, hospitality, fan experience and the technologies changing sports venues. Meetings with partners across the Innovate Stadia network are a regular part of developing our projects in Europe.',
-  link:'https://sportsvenuebusiness.com/2026/10/12/svb-live-2026-brought-the-sports-and-live-entertainment-industry-together-at-hill-dickinson-stadium/'}
+  link:'https://sportsvenuebusiness.com/2026/10/12/svb-live-2026-brought-the-sports-and-live-entertainment-industry-together-at-hill-dickinson-stadium/'},
+ {img:'news_polonia',datePl:'Warszawa',dateEn:'Warsaw',
+  titlePl:'Spotkanie na stadionie Polonii Warszawa',
+  titleEn:'Meeting at the Polonia Warszawa stadium',
+  textPl:'Dzięki naszym partnerom biznesowym odbyliśmy spotkanie z prezesami klubu na stadionie Polonii Warszawa. Rozmawialiśmy o koncepcji i możliwościach, przedstawiając atuty zespołu Innovate Stadia. Więcej szczegółów wkrótce.',
+  textEn:'Thanks to our business partners, we met with the club\'s presidents at the Polonia Warszawa stadium. We discussed the concept and the possibilities, presenting the strengths of the Innovate Stadia team. More details soon.',
+  link:''},
+  {img:'news_tilea',datePl:'Kwiecień 2026',dateEn:'April 2026',
+   titlePl:'Wizyta w siedzibie Tilea',
+   titleEn:'Visit to the Tilea headquarters',
+   textPl:'Ekipa Innovate Stadia Poland odwiedziła w kwietniu siedzibę firmy Tilea, aby przyjrzeć się możliwościom i zobaczyć fabrykę z bliska. Profesjonalizm i skala zakładu zrobiły na nas ogromne wrażenie — to jedna z najlepszych fabryk w tej branży w Europie. Jesteśmy zaszczyceni, że możemy współpracować z takim partnerem.',
+   textEn:'In April, the Innovate Stadia Poland team visited the Tilea headquarters to explore the possibilities and see the factory up close. The professionalism and scale of the plant made a huge impression on us — it is one of the best factories in this industry in Europe. We are honoured to be able to work with such a partner.',
+   link:''}
 ];
 const newsCards=()=>`<div class="news-grid">${NEWS.map(n=>`<article class="news-card" data-r><div class="news-photo">${n.img?`<img src="${IMG[n.img]}" alt="${t(n.titlePl,n.titleEn)}" loading="lazy">`:t('Innovate Stadia','Innovate Stadia')}</div><div class="news-body"><div class="news-date">${t(n.datePl,n.dateEn)}</div><h3>${t(n.titlePl,n.titleEn)}</h3><p>${t(n.textPl,n.textEn)}</p>${n.link?`<a class="news-link" href="${n.link}" target="_blank" rel="noopener">${t('Zobacz więcej ↗','Read more ↗')}</a>`:''}</div></article>`).join('')}</div>`;
 const P={
