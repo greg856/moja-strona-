@@ -556,7 +556,7 @@ function initVideo(){
     if(filmLoaded||filmLoading)return; filmLoading=true;
     try{
       const wide=innerWidth>900 && !matchMedia('(pointer: coarse)').matches;
-      const files=wide?[1,2,3,4].map(i=>'assets/wizualizacja-stadionu.mp4.b64.part'+i+'.txt'):['assets/wizualizacja-stadionu-mobile.mp4.b64.txt'];
+      const files=wide?[1,2,3,4].map(i=>'assets/budowa-stadionu-wieczor.mp4.b64.part'+i+'.txt'):['assets/budowa-stadionu-wieczor-mobile.mp4.b64.txt'];
       const b64=(await Promise.all(files.map(async f=>(await (await fetch(f)).text()).trim()))).join('');
       const bin=atob(b64); const bytes=new Uint8Array(bin.length);
       for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
