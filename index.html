@@ -196,10 +196,26 @@ nav.main a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4p
 
 /* ---------- stadium visualisation video: the whole 16:9 frame in its
    original proportions, sharp and never cropped; caption and controls
-   below the stage so nothing overlaps on a phone ---------- */
-.viewer{position:relative;border:1px solid var(--line);border-radius:32px;overflow:hidden;
+   below the stage so nothing overlaps on a phone. The window is
+   deliberately pulled back to roughly half its former area and
+   centred with space around it, so on a tablet the heading, film
+   and buttons all fit inside the page frame at once — and the logo
+   poster stays sharp instead of stretching across the full width. */
+#wizualizacja{scroll-margin-top:124px;padding-top:clamp(36px,5vh,56px);padding-bottom:clamp(36px,5vh,56px)}
+.viewer{position:relative;width:min(760px,100%);margin-inline:auto;
+  border:1px solid var(--line);border-radius:24px;overflow:hidden;
   background:linear-gradient(160deg,rgba(var(--ink-rgb),.72),rgba(var(--ink-rgb),.9));
   box-shadow:0 34px 80px rgba(2,14,40,.5),0 10px 28px rgba(2,14,40,.35)}
+@media(min-width:761px) and (max-width:1280px){
+  /* Tablet (portrait and landscape): narrower still, never edge to edge */
+  #wizualizacja{scroll-margin-top:104px}
+  .viewer{width:min(680px,84%)}
+}
+@media(min-width:761px) and (max-height:860px){
+  /* Short landscape screens: cap the width by the available height too,
+     so heading + film + buttons fit below the fixed top bar */
+  .viewer{width:min(680px,84%,calc((100svh - 330px)*16/9))}
+}
 .v-stage{position:relative;overflow:hidden;background:#020b1d}
 .v-stage video{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:#020b1d;
   pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -210,17 +226,19 @@ nav.main a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4p
 /* Fallback fullscreen inside the sandboxed frame, where the native
    Fullscreen API may be refused: the player fills the viewport and
    the native controls (play/pause, seek, mute) stay fully usable. */
-.viewer.v-pseudo{position:fixed;inset:0;z-index:1000;border-radius:0;border:none;display:flex;flex-direction:column;
+.viewer.v-pseudo{position:fixed;inset:0;z-index:1000;width:100%;max-width:none;margin:0;
+  border-radius:0;border:none;display:flex;flex-direction:column;
   height:100dvh;max-height:100dvh;box-shadow:none;overscroll-behavior:contain;
   background:#01061a;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .viewer.v-pseudo .v-cap{flex:none}
-.viewer:fullscreen{display:flex;flex-direction:column;background:#01061a;border:none;border-radius:0}
+.viewer:fullscreen{display:flex;flex-direction:column;width:100%;max-width:none;margin:0;
+  background:#01061a;border:none;border-radius:0}
 .viewer.v-pseudo .v-stage,.viewer:fullscreen .v-stage{flex:1 1 auto;display:flex;align-items:center;min-height:0}
 .viewer.v-pseudo .v-stage video,.viewer:fullscreen .v-stage video{width:100%;height:auto;max-height:100%;
   aspect-ratio:16/9;object-fit:contain;margin:auto}
 .viewer.v-pseudo .v-close{display:flex}
 .viewer.v-pseudo .v-hint,.viewer:fullscreen .v-hint{display:none}
-.v-cap{padding:20px 24px 22px;border-top:1px solid var(--line-soft)}
+.v-cap{padding:16px 20px 18px;border-top:1px solid var(--line-soft)}
 .v-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 28px;flex-wrap:wrap}
 .v-tag{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.28em;
   text-transform:uppercase;color:var(--ice)}
@@ -464,7 +482,7 @@ const secHead=(e,h,l)=>'<div class="sec-head"><div><span class="eyebrow" data-r>
    with no player controls over it. Native controls appear once the
    film starts. Caption carries no SPS wording. */
 const viewer=()=>'<figure class="viewer">'
- +'<div class="v-stage"><video class="stadium-video" poster="assets/wizualizacja-logo-poster-samo-logo.svg" playsinline preload="none" '
+ +'<div class="v-stage"><video class="stadium-video" poster="assets/logo-poster-v2.svg" playsinline preload="none" '
  +'aria-label="'+t('Film: wizualizacja wideo stadionu.','Film: stadium video visualisation.')+'"></video>'
  +'<button class="v-close" type="button" data-vclose aria-label="'+t('Zamknij pełny ekran','Close fullscreen')+'">✕</button></div>'
  +'<figcaption class="v-cap">'
