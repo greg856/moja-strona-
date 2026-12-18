@@ -481,7 +481,7 @@ const secHead=(e,h,l)=>'<div class="sec-head"><div><span class="eyebrow" data-r>
    itself ) only the logo poster shows,
    with no player controls over it. Native controls appear once the
    film starts. Caption carries no SPS wording. */
-const viewer=(film)=>{const f=film||'film1';const poster={'film1':'assets/film1-poster-stadion-wieczor.svg','film2':'assets/film2-poster-gotowy-stadion.svg','film3':'assets/film3-poster-stadion-lekkoatletyczny.svg','film4':'assets/film4-poster-stadion-zuzlowy.svg'}[f]||'assets/film1-poster-stadion-wieczor.svg';return '<figure class="viewer">'
+const viewer=(film)=>{const f=film||'film1';const poster={'film1':'assets/film1-poster-model-3d.svg','film2':'assets/film2-poster-gotowy-stadion.svg','film3':'assets/film3-poster-stadion-lekkoatletyczny.svg','film4':'assets/film4-poster-stadion-zuzlowy.svg'}[f]||'assets/film1-poster-model-3d.svg';return '<figure class="viewer">'
  +'<div class="v-stage"><video class="stadium-video" data-film="'+f+'" poster="'+poster+'" playsinline preload="none" '
  +'aria-label="'+(f==='film2'?t('Film: zobacz swój projekt — od pustego terenu do gotowego stadionu.','Film: see your project — from empty site to finished stadium.'):f==='film3'?t('Film: stadion lekkoatletyczny — od przebudowy do wieczornego meczu.','Film: athletics stadium — from rebuild to evening match.'):f==='film4'?t('Film: stadion żużlowy — od starego obiektu do wieczornego wyścigu.','Film: speedway stadium — from old venue to evening race.'):t('Film: wizualizacja wideo stadionu.','Film: stadium video visualisation.'))+'"></video>'
  +'<button class="v-close" type="button" data-vclose aria-label="'+t('Zamknij pełny ekran','Close fullscreen')+'">✕</button></div>'
@@ -598,7 +598,7 @@ function initOneVideo(v){
     if(filmLoaded||filmLoading)return; filmLoading=true;
     try{
       const wide=innerWidth>900 && !matchMedia('(pointer: coarse)').matches;
-      const base={'film1':'budowa-stadionu-wieczor','film2':'zobacz-swoj-projekt','film3':'projekt3-stadion-lekkoatletyczny','film4':'projekt4-stadion-zuzlowy'}[v.dataset.film]||'budowa-stadionu-wieczor';
+      const base={'film1':'projekt1-model-3d','film2':'zobacz-swoj-projekt','film3':'projekt3-stadion-lekkoatletyczny','film4':'projekt4-stadion-zuzlowy'}[v.dataset.film]||'projekt1-model-3d';
       const files=wide?[1,2,3,4].map(i=>'assets/'+base+'.mp4.b64.part'+i+'.txt'):['assets/'+base+'-mobile.mp4.b64.txt'];
       const b64=(await Promise.all(files.map(async f=>(await (await fetch(f)).text()).trim()))).join('');
       const bin=atob(b64); const bytes=new Uint8Array(bin.length);
