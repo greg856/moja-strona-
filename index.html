@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- iss-version: 2026-12-19-alehale-card-9 -->
+<!-- iss-version: 2026-12-19-partner-logo-only-10 -->
 <meta name="description" content="Innovate Stadia Systems Poland — stadiony i areny w technologii modułowej. Wyłączny partner Innovate Stadia Ltd w Polsce.">
 <link rel="icon" href="assets/icon-bw.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-bw.svg">
@@ -455,7 +455,7 @@ const IMG={hero_stadium:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
 let L='pl';
 const t=(a,b)=>L==='pl'?a:b;
 const NAV=[['home','Strona główna','Home'],['o-firmie','O firmie','About'],['inzynieria','Inżynieria','Engineering'],['projekty','Projekty','Projects'],['partnerzy','Partnerzy','Partners'],['aktualnosci','Aktualności','News'],['kontakt','Wyślij zapytanie','Enquiry']];
-const LG=[['Innovate Stadia (UK)','l_is',46,'https://innovatestadia.com'],['Tilea Systems','l_tilea',34,'https://tilea.systems'],['AWL','l_awl',64,'https://awl.ie'],['GB Consultancy Group','l_gb',66,'https://gbconsultancy.group'],['ALDEKON','l_aldekon',44,'https://aldekon.com'],['BRISK','l_brisk',36,'https://www.kappture.com/hardware/brisk/'],['ALEHALE','l_alehale',44,'https://www.alehale.pl']];
+const LG=[['Innovate Stadia','l_is',46,'https://innovatestadia.com'],['Tilea Systems','l_tilea',34,'https://tilea.systems'],['AWL','l_awl',64,'https://awl.ie'],['GB Consultancy Group','l_gb',66,'https://gbconsultancy.group'],['ALDEKON','l_aldekon',44,'https://aldekon.com'],['BRISK','l_brisk',36,'https://www.kappture.com/hardware/brisk/'],['ALEHALE','l_alehale',44,'https://www.alehale.pl']];
 const logoImg=(n,k,h)=>k==='l_brisk'?'<span class="brisk">BRISK</span>':'<img src="'+IMG[k]+'" alt="'+n+'" style="height:'+h+'px">';
 const logos=()=>'<div class="pm" data-r><div class="tr">'+[0,1,2,3].map(()=>LG.map(([n,k,h,u])=>'<a class="lg" href="'+u+'" target="_blank" rel="noopener" aria-label="'+n+'">'+logoImg(n,k,h)+'</a>').join('')).join('')+'</div></div>';
 const cta=()=>'<section class="cta-band"><img class="bgimg" src="'+IMG.arena+'" alt="" loading="lazy"><div class="wrap cta-in"><span class="eyebrow" data-r>'+t('Co dalej?','What’s next?')+'</span><h2 data-r>'+t('Opisz nam swój obiekt — wrócimy z propozycją.','Tell us about your venue — we’ll come back with a proposal.')+'</h2><p class="lead" data-r>'+t('Zapraszamy inwestorów, architektów i przedstawicieli samorządów. Nasz zespół w Warszawie odpowiada na zapytania dotyczące technologii modułowej oraz przeliczeń konstrukcyjnych.','Investors, architects and municipalities are welcome. Our Warsaw team answers enquiries on modular technology and structural calculations.')+'</p><div class="btns" data-r><a class="btn p" href="#kontakt">'+t('Wyślij zapytanie','Send an enquiry')+'</a></div></div></section>';
@@ -579,7 +579,7 @@ projekty:()=>hd(t('Projekty','Projects'),t('Propozycje i realizacje.','Proposals
  +'<div class="g3">'+PP().map(([k,h,s])=>fig(k,h,s,'#partnerzy',t('Partnerzy','Partners'))).join('')+'</div></div></section>'+cta(),
 partnerzy:()=>hd(t('Partnerzy','Partners'),t('Sieć partnerów globalnych.','A global partner network.'),t('Wspólne doświadczenie międzynarodowe w projektowaniu i budowie aren.','Shared international experience in designing and building arenas.'))
  +'<section class="sec"><div class="wrap">'+logos()
- +'<div class="g3" style="margin-top:clamp(24px,3.5vh,40px)">'+LG.filter(x=>!x[4]).map(([n,k,h,u])=>'<div class="card" data-r><div class="plg">'+logoImg(n,k,Math.round(h*1.15))+'</div><h3>'+n+'</h3>'+(u?'<a class="m" href="'+u+'" target="_blank" rel="noopener">'+u.replace('https://','')+' ↗</a>':'')+'</div>').join('')+'</div></div></section>'+cta(),
+ +'<div class="g3" style="margin-top:clamp(24px,3.5vh,40px)">'+LG.filter(x=>!x[4]).map(([n,k,h,u])=>'<div class="card" data-r style="padding:20px 22px 18px"><div class="plg" style="min-height:72px;margin-bottom:6px">'+logoImg(n,k,h)+'</div>'+(u?'<a class="m" href="'+u+'" target="_blank" rel="noopener">'+u.replace('https://','')+' ↗</a>':'')+'</div>').join('')+'</div></div></section>'+cta(),
 aktualnosci:()=>hd(t('Aktualności','News'),t('Wydarzenia, konferencje i spotkania branżowe.','Events, conferences and industry meetings.'),t('Tu będziemy publikować informacje o wydarzeniach sportowych i konferencjach, w których uczestniczymy z partnerami Innovate Stadia.','Here we will publish news about sports events and conferences we attend with Innovate Stadia partners.'))
  +'<section class="sec"><div class="wrap">'+secHead(t('Najnowsze wpisy','Latest updates'),t('Aktualności.','News.'),'')+newsCards()+'</div></section>'+cta(),
 kontakt:()=>hd(t('Kontakt','Contact'),t('Wyślij zapytanie.','Send an enquiry.'),t('Aleja Jana Pawła II 27, 00-867 Warszawa<br>NIP: 5273147609 · KRS: 0001150527 · REGON: 540699370','Aleja Jana Pawła II 27, 00-867 Warsaw<br>NIP: 5273147609 · KRS: 0001150527 · REGON: 540699370'))
@@ -802,7 +802,7 @@ function render(){
   document.getElementById('foot').innerHTML='<div><img class="flogo" src="'+IMG.logo+'" alt="Innovate Stadia Systems Poland"><p style="margin-top:18px">'+t('Wyłączny partner Innovate Stadia Ltd w Polsce.','Exclusive partner of Innovate Stadia Ltd in Poland.')+'</p></div>'
    +'<div><h4>'+t('Nawigacja','Navigation')+'</h4>'+NAV.slice(1,6).map(([k,a,b])=>'<a href="#'+k+'">'+t(a,b)+'</a>').join('')+'</div>'
    +'<div><h4>'+t('Kontakt','Contact')+'</h4><a href="#kontakt">Aleja Jana Pawła II 27<br>00-867 '+t('Warszawa','Warsaw')+'</a><p style="margin:6px 0">NIP: 5273147609<br>KRS: 0001150527<br>REGON: 540699370</p><a href="#kontakt">'+t('Formularz zapytania →','Enquiry form →')+'</a></div>'
-   +'<div><h4>'+t('Grupa i Partnerzy','Group & Partners')+'</h4><a href="https://innovatestadia.com" target="_blank" rel="noopener">Innovate Stadia (UK) ↗</a><a href="https://awl.ie/" target="_blank" rel="noopener">AWL ↗</a><a href="https://tilea.systems" target="_blank" rel="noopener">Tilea Systems ↗</a><a href="https://gbconsultancy.group" target="_blank" rel="noopener">GB Consultancy Group ↗</a><a href="https://aldekon.com" target="_blank" rel="noopener">ALDEKON ↗</a><a href="https://www.kappture.com/hardware/brisk/" target="_blank" rel="noopener">BRISK ↗</a></div>'
+   +'<div><h4>'+t('Grupa i Partnerzy','Group & Partners')+'</h4><a href="https://innovatestadia.com" target="_blank" rel="noopener">Innovate Stadia ↗</a><a href="https://awl.ie/" target="_blank" rel="noopener">AWL ↗</a><a href="https://tilea.systems" target="_blank" rel="noopener">Tilea Systems ↗</a><a href="https://gbconsultancy.group" target="_blank" rel="noopener">GB Consultancy Group ↗</a><a href="https://aldekon.com" target="_blank" rel="noopener">ALDEKON ↗</a><a href="https://www.kappture.com/hardware/brisk/" target="_blank" rel="noopener">BRISK ↗</a></div>'
    +'<div class="copy">© 2026 Innovate Stadia Systems Poland Sp. z o.o.</div>';
   window.scrollTo(0,0);
   anim();
