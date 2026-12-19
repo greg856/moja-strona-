@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- iss-version: 2026-12-19-scrub-overlay-5-hint -->
+<!-- iss-version: 2026-12-19-scrub-smooth-7-projekt4 -->
 <meta name="description" content="Innovate Stadia Systems Poland — stadiony i areny w technologii modułowej. Wyłączny partner Innovate Stadia Ltd w Polsce.">
 <link rel="icon" href="assets/icon-bw.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-bw.svg">
@@ -495,7 +495,7 @@ const secHead=(e,h,l)=>'<div class="sec-head"><div><span class="eyebrow" data-r>
    film starts. Caption carries no SPS wording. */
 const viewer=(film)=>{const f=film||'film1';const poster={'film1':'assets/film1-poster-model-3d.svg','film2':'assets/film2-poster-gotowy-stadion.svg','film3':'assets/film3-poster-stadion-lekkoatletyczny.svg','film4':'assets/film4-poster-stadion-zuzlowy.svg','projekt2':'assets/film-projekt2-przekroj-poster.svg','projekt3':'assets/film-projekt3-model-poster.svg','akademia':'assets/film-akademia-poster.svg'}[f]||'assets/film1-poster-model-3d.svg';const scrub=(f==='projekt3'||f==='akademia');return '<figure class="viewer">'
  +'<div class="v-stage"><video class="stadium-video" data-film="'+f+'"'+(scrub?' data-scrub="1"':'')+' poster="'+poster+'" playsinline preload="none" '
- +'aria-label="'+(f==='projekt2'?t('Film: techniczny przekrój boczny trybuny — konstrukcja i technologia SPS.','Film: technical side cross-section of a stand — structure and SPS technology.'):f==='projekt3'?t('Film: obracany model 3D kompleksu akademii piłkarskiej. Przesuń palcem, aby obrócić model.','Film: rotating 3D model of a football academy complex. Swipe to rotate the model.'):f==='akademia'?t('Film: akademia piłkarska z halą pneumatyczną i boiskami. Przesuń palcem po filmie.','Film: football academy with air dome and pitches. Swipe across the film.'):f==='film2'?t('Film: zobacz swój projekt — od pustego terenu do gotowego stadionu.','Film: see your project — from empty site to finished stadium.'):f==='film3'?t('Film: stadion lekkoatletyczny — od przebudowy do wieczornego meczu.','Film: athletics stadium — from rebuild to evening match.'):f==='film4'?t('Film: stadion żużlowy — od starego obiektu do wieczornego wyścigu.','Film: speedway stadium — from old venue to evening race.'):t('Film: wizualizacja wideo stadionu.','Film: stadium video visualisation.'))+'"></video>'
+ +'aria-label="'+(f==='projekt2'?t('Film: techniczny przekrój boczny trybuny — konstrukcja i technologia SPS.','Film: technical side cross-section of a stand — structure and SPS technology.'):f==='projekt3'?t('Film: obracany model 3D kompleksu akademii piłkarskiej. Przesuń palcem, aby obrócić model.','Film: rotating 3D model of a football academy complex. Swipe to rotate the model.'):f==='akademia'?t('Film: akademia piłkarska z halą pneumatyczną i boiskami. Przesuń palcem po filmie.','Film: football academy with air dome and pitches. Swipe across the film.'):f==='film2'?t('Film: zobacz swój projekt — od pustego terenu do gotowego obiektu.','Film: see your project — from empty site to finished facility.'):f==='film3'?t('Film: stadion lekkoatletyczny — od przebudowy do wieczornego meczu.','Film: athletics stadium — from rebuild to evening match.'):f==='film4'?t('Film: stadion żużlowy — od starego obiektu do wieczornego wyścigu.','Film: speedway stadium — from old venue to evening race.'):t('Film: wizualizacja wideo stadionu.','Film: stadium video visualisation.'))+'"></video>'
  +(scrub?'<div class="v-scrub" data-vscrub aria-hidden="true"></div>':'')
  +'<button class="v-close" type="button" data-vclose aria-label="'+t('Zamknij pełny ekran','Close fullscreen')+'">✕</button></div>'
  +'<figcaption class="v-cap">'
@@ -507,7 +507,8 @@ const viewer=(film)=>{const f=film||'film1';const poster={'film1':'assets/film1-
 const projectVideos=()=>'<div class="proj-videos">'
  +'<div><div class="proj-video-head"><span class="eyebrow" data-r>'+t('Projekt 1','Project 1')+'</span><h3 data-r>'+t('Zobacz stadion, zanim powstanie.','See the stadium before it is built.')+'</h3></div>'+viewer('film1')+'</div>'
  +'<div><div class="proj-video-head"><span class="eyebrow" data-r>'+t('Projekt 2','Project 2')+'</span><h3 data-r>'+t('Techniczny przekrój trybuny — konstrukcja krok po kroku.','Technical cross-section of a stand — the structure step by step.')+'</h3></div>'+viewer('projekt2')+'</div>'
- +'<div><div class="proj-video-head"><span class="eyebrow" data-r>'+t('Projekt 3','Project 3')+'</span><h3 data-r>'+t('Model 3D kompleksu akademii.','3D model of an academy complex.')+'</h3></div>'+viewer('projekt3')+'</div></div>';
+ +'<div><div class="proj-video-head"><span class="eyebrow" data-r>'+t('Projekt 3','Project 3')+'</span><h3 data-r>'+t('Model 3D kompleksu akademii.','3D model of an academy complex.')+'</h3></div>'+viewer('projekt3')+'</div>'
+ +'<div><div class="proj-video-head"><span class="eyebrow" data-r>'+t('Projekt 4','Project 4')+'</span><h3 data-r>'+t('Od pustego terenu do gotowego obiektu.','From empty site to finished facility.')+'</h3></div>'+viewer('film2')+'</div></div>';
 
 /* Object explorer: tap a venue type, the stage image and caption change. */
 const EX=()=>[
@@ -534,7 +535,7 @@ home:()=>'<section class="hero"><div class="hero-bg" role="img" aria-label="'+t(
  +'<a class="strip-it" href="#inzynieria"><b>'+t('Technologia <em>kompozytowa</em>','<em>Composite</em> technology')+'</b><span>'+t('Lżej niż beton, z mniejszym śladem węglowym','Lighter than concrete, with a smaller carbon footprint')+'</span><i class="go">'+t('Inżynieria','Engineering')+' →</i></a>'
  +'<a class="strip-it" href="#projekty"><b>'+t('Standard <em>UEFA/FIFA</em>','<em>UEFA/FIFA</em> standard')+'</b><span>'+t('Trybuny, stadiony i hale klasy UEFA/FIFA','UEFA/FIFA-class stands, stadiums and halls')+'</span><i class="go">'+t('Projekty','Projects')+' →</i></a>'
  +'</div></div>'
- +'<section class="sec" id="wizualizacja"><div class="wrap">'+secHead(t('Wizualizacja projektu','Project visualisation'),t('Zobacz swój projekt — od pustego terenu do gotowego stadionu.','See your project — from empty site to finished stadium.'),'')
+ +'<section class="sec" id="wizualizacja"><div class="wrap">'+secHead(t('Wizualizacja projektu','Project visualisation'),t('Zobacz swój projekt — od pustego terenu do gotowego obiektu.','See your project — from empty site to finished facility.'),'')
  +projectVideos()+'</div></section>'
  +'<section class="sec soft"><div class="wrap">'+secHead(t('Czym się zajmujemy','What we do'),t('Trzy obszary, jeden partner od szkicu do montażu.','Three areas, one partner from sketch to assembly.'),'')
  +'<div class="g3"><div class="card" data-r><span class="card-mark" aria-hidden="true"></span><h3>'+t('Nowe stadiony i trybuny','New stadiums and stands')+'</h3><p>'+t('Od pojedynczych trybun po całe stadiony i hale — projekt, prefabrykacja i montaż.','From single stands to entire stadiums and halls — design, prefabrication and assembly.')+'</p><a class="m" href="#projekty">'+t('Projekty →','Projects →')+'</a></div>'
@@ -612,8 +613,8 @@ function initOneVideo(v){
     if(filmLoaded||filmLoading)return; filmLoading=true;
     try{
       const wide=innerWidth>900 && !matchMedia('(pointer: coarse)').matches;
-      const base={'film1':'projekt1-model-3d','film2':'zobacz-swoj-projekt','film3':'projekt3-stadion-lekkoatletyczny','film4':'projekt4-stadion-zuzlowy','projekt2':'projekt2-przekroj','projekt3':'projekt3-akademia-model','akademia':'akademia-film'}[v.dataset.film]||'projekt1-model-3d';
-      const files=wide?[1,2,3,4].map(i=>'assets/'+base+'.mp4.b64.part'+i+'.txt'):['assets/'+base+'-mobile.mp4.b64.txt'];
+      const base={'film1':'projekt1-model-3d','film2':'zobacz-swoj-projekt','film3':'projekt3-stadion-lekkoatletyczny','film4':'projekt4-stadion-zuzlowy','projekt2':'projekt2-przekroj','projekt3':'projekt3-akademia-model-smooth','akademia':'akademia-film'}[v.dataset.film]||'projekt1-model-3d';
+      const files=base==='projekt3-akademia-model-smooth'?(wide?[1,2,3,4].map(i=>'assets/'+base+'.mp4.b64.part'+i+'.txt'):[1,2].map(i=>'assets/'+base+'-mobile.mp4.b64.part'+i+'.txt')):(wide?[1,2,3,4].map(i=>'assets/'+base+'.mp4.b64.part'+i+'.txt'):['assets/'+base+'-mobile.mp4.b64.txt']);
       const b64=(await Promise.all(files.map(async f=>(await (await fetch(f)).text()).trim()))).join('');
       const bin=atob(b64); const bytes=new Uint8Array(bin.length);
       for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
@@ -623,7 +624,7 @@ function initOneVideo(v){
   };
   const start=async()=>{ if(!filmLoaded){ await loadFilm(); } if(v.ended)v.currentTime=0; v.play().catch(()=>{}); };
   if(playBtn)playBtn.addEventListener('click',()=>{ if(v.paused||v.ended)start(); else v.pause(); });
-  v.addEventListener('play',()=>{ document.querySelectorAll('.stadium-video').forEach(o=>{if(o!==v&&!o.paused)o.pause();}); if(!v.dataset.scrub)v.controls=true; if(fig)fig.classList.add('v-started'); sync(); });
+  v.addEventListener('play',()=>{ if(v._scrubCancel)v._scrubCancel();  document.querySelectorAll('.stadium-video').forEach(o=>{if(o!==v&&!o.paused)o.pause();}); if(!v.dataset.scrub)v.controls=true; if(fig)fig.classList.add('v-started'); sync(); });
   v.addEventListener('pause',sync);
   v.addEventListener('ended',sync);
   /* Pressing the logo poster starts the film. Once started, clicks
@@ -658,11 +659,30 @@ function initOneVideo(v){
       setTimeout(()=>{v.style.transition='';},200); };
     const ensureLoaded=async()=>{ if(!filmLoaded){ await loadFilm();
         if(!v.duration)await new Promise(r=>{v.addEventListener('loadedmetadata',r,{once:true}); setTimeout(r,6000);}); } };
+    /* Smooth scrub: finger sets a target time, a rAF loop eases the
+       displayed time toward it (lerp), seeking at most once per frame
+       and never while a seek is already in flight. Frequent-keyframe
+       encodes make each seek land instantly. */
+    let scrubTarget=null,scrubShown=null,scrubRaf=0;
+    const seekTo=t=>{ try{ if(v.fastSeek)v.fastSeek(t); else v.currentTime=t; }
+      catch(_){ try{v.currentTime=t;}catch(__){} } };
+    const scrubStep=()=>{ scrubRaf=0;
+      if(scrubTarget==null||!v.duration||!isFinite(v.duration))return;
+      if(scrubShown==null)scrubShown=v.currentTime;
+      const diff=scrubTarget-scrubShown;
+      if(Math.abs(diff)<0.02){ scrubShown=scrubTarget;
+        if(Math.abs(v.currentTime-scrubShown)>0.02&&!v.seeking)seekTo(scrubShown);
+        return; }
+      if(!v.seeking){ scrubShown+=diff*0.35; seekTo(scrubShown); }
+      scrubRaf=requestAnimationFrame(scrubStep); };
+    const kickScrub=()=>{ if(!scrubRaf)scrubRaf=requestAnimationFrame(scrubStep); };
+    v._scrubCancel=()=>{ scrubTarget=null; scrubShown=null; if(scrubRaf)cancelAnimationFrame(scrubRaf); scrubRaf=0; };
     const applyDrag=()=>{ if(!v.duration||!isFinite(v.duration))return;
       const width=v.offsetWidth||1;
       const delta=lastDx/width*v.duration/2.5;
-      const tNew=Math.min(v.duration-0.05,Math.max(0,startTime+delta));
-      if(Math.abs(v.currentTime-tNew)>0.01){ try{v.currentTime=tNew;}catch(_){} } };
+      scrubTarget=Math.min(v.duration-0.05,Math.max(0,startTime+delta));
+      if(scrubShown==null)scrubShown=v.currentTime;
+      kickScrub(); };
     const pinchGeom=()=>{ const pts=[...pointers.values()];
       return {dist:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)||1,
               mid:{x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2}}; };
@@ -675,7 +695,7 @@ function initOneVideo(v){
         pinchStartMid=g.mid; pinchStartPan={x:panX,y:panY}; return; }
       if(pointers.size>2)return;
       scrubbing=true; dragged=false;
-      startX=e.clientX; lastDx=0; startTime=filmLoaded?v.currentTime:0;
+      startX=e.clientX; lastDx=0; startTime=filmLoaded?v.currentTime:0; scrubShown=startTime; scrubTarget=startTime;
       ensureLoaded().then(()=>{ v.pause(); if(scrubbing||dragged)applyDrag(); sync(); }); };
     const onMove=e=>{ if(!pointers.has(e.pointerId))return; e.preventDefault();
       pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -696,7 +716,7 @@ function initOneVideo(v){
       if(pointers.size===1&&wasPinching){ /* remaining finger keeps
           rotating from here, without a jump */
         const pt=[...pointers.values()][0];
-        scrubbing=true; startX=pt.x; lastDx=0; startTime=v.currentTime; return; }
+        scrubbing=true; startX=pt.x; lastDx=0; startTime=(scrubTarget!=null?scrubTarget:v.currentTime); scrubShown=startTime; return; }
       if(pointers.size>0)return;
       if(scrubbing&&!dragged){ const now=Date.now();
         if(now-lastTapAt<320){ resetZoom(); lastTapAt=0; } else lastTapAt=now; }
