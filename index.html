@@ -220,6 +220,7 @@ nav.main a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4p
 .v-stage video{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:#020b1d;
   pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .viewer:not(.v-started) .v-stage video{cursor:pointer}
+.v-stage video[data-scrub]{touch-action:pan-y;cursor:grab}.v-stage video[data-scrub]:active{cursor:grabbing}.v-hint{margin:10px 2px 0;font-size:.92rem;color:var(--ice)}
 .v-close{display:none;position:absolute;top:14px;right:14px;z-index:5;width:52px;height:52px;border-radius:50%;
   border:1.5px solid var(--line);background:rgba(var(--ink-rgb),.82);color:var(--white);font-size:22px;line-height:1;
   align-items:center;justify-content:center;touch-action:manipulation}
@@ -481,17 +482,19 @@ const secHead=(e,h,l)=>'<div class="sec-head"><div><span class="eyebrow" data-r>
    itself ) only the logo poster shows,
    with no player controls over it. Native controls appear once the
    film starts. Caption carries no SPS wording. */
-const viewer=(film)=>{const f=film||'film1';const poster={'film1':'assets/film1-poster-model-3d.svg','film2':'assets/film2-poster-gotowy-stadion.svg','film3':'assets/film3-poster-stadion-lekkoatletyczny.svg','film4':'assets/film4-poster-stadion-zuzlowy.svg'}[f]||'assets/film1-poster-model-3d.svg';return '<figure class="viewer">'
- +'<div class="v-stage"><video class="stadium-video" data-film="'+f+'" poster="'+poster+'" playsinline preload="none" '
- +'aria-label="'+(f==='film2'?t('Film: zobacz swój projekt — od pustego terenu do gotowego stadionu.','Film: see your project — from empty site to finished stadium.'):f==='film3'?t('Film: stadion lekkoatletyczny — od przebudowy do wieczornego meczu.','Film: athletics stadium — from rebuild to evening match.'):f==='film4'?t('Film: stadion żużlowy — od starego obiektu do wieczornego wyścigu.','Film: speedway stadium — from old venue to evening race.'):t('Film: wizualizacja wideo stadionu.','Film: stadium video visualisation.'))+'"></video>'
+const viewer=(film)=>{const f=film||'film1';const poster={'film1':'assets/film1-poster-model-3d.svg','film2':'assets/film2-poster-gotowy-stadion.svg','film3':'assets/film3-poster-stadion-lekkoatletyczny.svg','film4':'assets/film4-poster-stadion-zuzlowy.svg','projekt2':'assets/film-projekt2-przekroj-poster.svg','projekt3':'assets/film-projekt3-model-poster.svg','akademia':'assets/film-akademia-poster.svg'}[f]||'assets/film1-poster-model-3d.svg';const scrub=(f==='projekt3'||f==='akademia');return '<figure class="viewer">'
+ +'<div class="v-stage"><video class="stadium-video" data-film="'+f+'"'+(scrub?' data-scrub="1"':'')+' poster="'+poster+'" playsinline preload="none" '
+ +'aria-label="'+(f==='projekt2'?t('Film: techniczny przekrój boczny trybuny — konstrukcja i technologia SPS.','Film: technical side cross-section of a stand — structure and SPS technology.'):f==='projekt3'?t('Film: obracany model 3D kompleksu akademii piłkarskiej. Przesuń palcem, aby obrócić model.','Film: rotating 3D model of a football academy complex. Swipe to rotate the model.'):f==='akademia'?t('Film: akademia piłkarska z halą pneumatyczną i boiskami. Przesuń palcem po filmie.','Film: football academy with air dome and pitches. Swipe across the film.'):f==='film2'?t('Film: zobacz swój projekt — od pustego terenu do gotowego stadionu.','Film: see your project — from empty site to finished stadium.'):f==='film3'?t('Film: stadion lekkoatletyczny — od przebudowy do wieczornego meczu.','Film: athletics stadium — from rebuild to evening match.'):f==='film4'?t('Film: stadion żużlowy — od starego obiektu do wieczornego wyścigu.','Film: speedway stadium — from old venue to evening race.'):t('Film: wizualizacja wideo stadionu.','Film: stadium video visualisation.'))+'"></video>'
  +'<button class="v-close" type="button" data-vclose aria-label="'+t('Zamknij pełny ekran','Close fullscreen')+'">✕</button></div>'
- +'<figcaption class="v-cap">'
+ +'<figcaption class="v-cap">'+(scrub?'<p class="v-hint">'+t('Przesuń palcem po filmie, aby go przewinąć i obrócić model.','Swipe across the film to scrub it and rotate the model.')+'</p>':'')
   +'<div class="v-controls">'
   +'<button class="v-btn on" type="button" data-vplay>'+t('Odtwórz','Play')+'</button>'
   +'<button class="v-btn" type="button" data-vfull>'+t('Pełny ekran','Fullscreen')+'</button>'
   +'</div></figcaption></figure>';};
 const projectVideos=()=>'<div class="proj-videos">'
- +'<div><div class="proj-video-head"><span class="eyebrow" data-r>'+t('Projekt 1','Project 1')+'</span><h3 data-r>'+t('Zobacz stadion, zanim powstanie.','See the stadium before it is built.')+'</h3></div>'+viewer('film1')+'</div></div>';
+ +'<div><div class="proj-video-head"><span class="eyebrow" data-r>'+t('Projekt 1','Project 1')+'</span><h3 data-r>'+t('Zobacz stadion, zanim powstanie.','See the stadium before it is built.')+'</h3></div>'+viewer('film1')+'</div>'
+ +'<div><div class="proj-video-head"><span class="eyebrow" data-r>'+t('Projekt 2','Project 2')+'</span><h3 data-r>'+t('Techniczny przekrój trybuny — konstrukcja krok po kroku.','Technical cross-section of a stand — the structure step by step.')+'</h3></div>'+viewer('projekt2')+'</div>'
+ +'<div><div class="proj-video-head"><span class="eyebrow" data-r>'+t('Projekt 3','Project 3')+'</span><h3 data-r>'+t('Model 3D kompleksu akademii — obróć go palcem.','3D model of an academy complex — rotate it with your finger.')+'</h3></div>'+viewer('projekt3')+'</div></div>';
 
 /* Object explorer: tap a venue type, the stage image and caption change. */
 const EX=()=>[
@@ -554,6 +557,7 @@ projekty:()=>hd(t('Projekty','Projects'),t('Propozycje i realizacje.','Proposals
  +explorer()+'</div></section>'
  +'<section class="sec soft"><div class="wrap">'+secHead(t('Akademie piłkarskie — projektowanie i wykonawstwo','Football academies — design and construction'),t('Akademie piłkarskie — od projektu do realizacji.','Football academies — from design to delivery.'),'')
  +'<div class="g3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">'+fig('p_academy_night',t('Akademia piłkarska — kompleks boisk','Football academy — pitch complex'),t('Projekt akademii — faza projektowa','Academy project — design phase'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+fig('p_academy_dome',t('Akademia piłkarska z halą pneumatyczną','Football academy with air dome'),t('Projekt akademii — faza projektowa','Academy project — design phase'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+fig('p_wayside_celtic',t('Akademia piłkarska — kompleks boisk 4G','Football academy — 4G pitch complex'),t('Zrealizowany projekt','Completed project'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+'</div>'
+ +'<div style="margin-top:clamp(28px,4vh,44px)"><div class="proj-video-head"><span class="eyebrow" data-r>'+t('Akademia piłkarska','Football academy')+'</span><h3 data-r>'+t('Kompleks akademii z halą pneumatyczną i boiskami.','Academy complex with air dome and pitches.')+'</h3></div>'+viewer('akademia')+'</div>'
  +'<p class="lead" data-r style="margin-top:20px">'+t('Specjalizujemy się nie tylko w halach pneumatycznych, ale także w obiektach sportowych, takich jak akademie piłkarskie. Oferujemy pełny zakres projektowania i wykonawstwa akademii piłkarskich — od koncepcji i wizualizacji, przez dokumentację projektową, po realizację inwestycji.','We specialise not only in air-supported domes, but also in sports facilities such as football academies. We offer the full scope of football academy design and construction — from concept and visualisation, through design documentation, to project delivery.')+'</p></div></section>'
  +'<section class="sec"><div class="wrap">'+secHead(t('Proponowane projekty','Proposed projects'),t('Nasze propozycje.','Our proposals.'),'')
  +'<div class="g3">'+PO().map(([k,h,s])=>fig(k,h,s,'#kontakt',t('Wyślij zapytanie','Send an enquiry'))).join('')+'</div></div></section>'
@@ -595,7 +599,7 @@ function initOneVideo(v){
     if(filmLoaded||filmLoading)return; filmLoading=true;
     try{
       const wide=innerWidth>900 && !matchMedia('(pointer: coarse)').matches;
-      const base={'film1':'projekt1-model-3d','film2':'zobacz-swoj-projekt','film3':'projekt3-stadion-lekkoatletyczny','film4':'projekt4-stadion-zuzlowy'}[v.dataset.film]||'projekt1-model-3d';
+      const base={'film1':'projekt1-model-3d','film2':'zobacz-swoj-projekt','film3':'projekt3-stadion-lekkoatletyczny','film4':'projekt4-stadion-zuzlowy','projekt2':'projekt2-przekroj','projekt3':'projekt3-akademia-model','akademia':'akademia-film'}[v.dataset.film]||'projekt1-model-3d';
       const files=wide?[1,2,3,4].map(i=>'assets/'+base+'.mp4.b64.part'+i+'.txt'):['assets/'+base+'-mobile.mp4.b64.txt'];
       const b64=(await Promise.all(files.map(async f=>(await (await fetch(f)).text()).trim()))).join('');
       const bin=atob(b64); const bytes=new Uint8Array(bin.length);
@@ -611,7 +615,24 @@ function initOneVideo(v){
   v.addEventListener('ended',sync);
   /* Pressing the logo poster starts the film. Once started, clicks
      belong to the native controls (which toggle play/pause). */
-  v.addEventListener('click',()=>{ if(!v.controls)start(); });
+  let dragged=false;
+  if(v.dataset.scrub){
+    let scrubbing=false,wasPlaying=false;
+    const seekTo=async e=>{ if(!filmLoaded){ await loadFilm();
+        if(!v.duration)await new Promise(r=>{v.addEventListener('loadedmetadata',r,{once:true}); setTimeout(r,4000);}); }
+      if(!v.duration)return;
+      const r=v.getBoundingClientRect(); const ratio=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+      v.currentTime=ratio*v.duration; };
+    v.addEventListener('pointerdown',e=>{ scrubbing=true; dragged=false; wasPlaying=!v.paused; v.pause();
+      try{v.setPointerCapture(e.pointerId);}catch(_){} seekTo(e); });
+    v.addEventListener('pointermove',e=>{ if(scrubbing){ dragged=true; seekTo(e); } });
+    const endScrub=()=>{ if(!scrubbing)return; scrubbing=false;
+      if(fig)fig.classList.add('v-started'); sync();
+      setTimeout(()=>{dragged=false;},350); };
+    v.addEventListener('pointerup',endScrub);
+    v.addEventListener('pointercancel',endScrub);
+  }
+  v.addEventListener('click',()=>{ if(dragged)return; if(!v.controls)start(); });
   const pseudo=on=>{ if(fig)fig.classList.toggle('v-pseudo',on);
     document.body.style.overflow=on?'hidden':''; sync(); };
   if(close)close.addEventListener('click',()=>pseudo(false));
