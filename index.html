@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta http-equiv="Cache-Control" content="no-cache">
+<!-- iss-version: 2026-12-19-scrub-overlay-3-pinch -->
 <meta name="description" content="Innovate Stadia Systems Poland — stadiony i areny w technologii modułowej. Wyłączny partner Innovate Stadia Ltd w Polsce.">
 <link rel="icon" href="assets/icon-bw.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-bw.svg">
@@ -220,7 +222,15 @@ nav.main a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4p
 .v-stage video{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:#020b1d;
   pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .viewer:not(.v-started) .v-stage video{cursor:pointer}
-.v-stage video[data-scrub]{touch-action:pan-y;cursor:grab}.v-stage video[data-scrub]:active{cursor:grabbing}.v-hint{margin:10px 2px 0;font-size:.92rem;color:var(--ice)}
+.v-stage video[data-scrub]{touch-action:none;cursor:grab}.v-stage video[data-scrub]:active{cursor:grabbing}.v-hint{margin:10px 2px 0;font-size:.92rem;color:var(--ice)}
+/* Dedicated transparent drag layer over scrub films (Projekt 3 /
+   Akademie): native video controls and the poster must never steal
+   the finger — holding and dragging here rotates the model, and a
+   tap/drag on the film never starts playback. Page scroll still
+   works everywhere outside the film. */
+.v-scrub{position:absolute;inset:0;z-index:3;background:transparent;touch-action:none;cursor:grab;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.v-scrub:active{cursor:grabbing}
 .v-close{display:none;position:absolute;top:14px;right:14px;z-index:5;width:52px;height:52px;border-radius:50%;
   border:1.5px solid var(--line);background:rgba(var(--ink-rgb),.82);color:var(--white);font-size:22px;line-height:1;
   align-items:center;justify-content:center;touch-action:manipulation}
@@ -485,6 +495,7 @@ const secHead=(e,h,l)=>'<div class="sec-head"><div><span class="eyebrow" data-r>
 const viewer=(film)=>{const f=film||'film1';const poster={'film1':'assets/film1-poster-model-3d.svg','film2':'assets/film2-poster-gotowy-stadion.svg','film3':'assets/film3-poster-stadion-lekkoatletyczny.svg','film4':'assets/film4-poster-stadion-zuzlowy.svg','projekt2':'assets/film-projekt2-przekroj-poster.svg','projekt3':'assets/film-projekt3-model-poster.svg','akademia':'assets/film-akademia-poster.svg'}[f]||'assets/film1-poster-model-3d.svg';const scrub=(f==='projekt3'||f==='akademia');return '<figure class="viewer">'
  +'<div class="v-stage"><video class="stadium-video" data-film="'+f+'"'+(scrub?' data-scrub="1"':'')+' poster="'+poster+'" playsinline preload="none" '
  +'aria-label="'+(f==='projekt2'?t('Film: techniczny przekrój boczny trybuny — konstrukcja i technologia SPS.','Film: technical side cross-section of a stand — structure and SPS technology.'):f==='projekt3'?t('Film: obracany model 3D kompleksu akademii piłkarskiej. Przesuń palcem, aby obrócić model.','Film: rotating 3D model of a football academy complex. Swipe to rotate the model.'):f==='akademia'?t('Film: akademia piłkarska z halą pneumatyczną i boiskami. Przesuń palcem po filmie.','Film: football academy with air dome and pitches. Swipe across the film.'):f==='film2'?t('Film: zobacz swój projekt — od pustego terenu do gotowego stadionu.','Film: see your project — from empty site to finished stadium.'):f==='film3'?t('Film: stadion lekkoatletyczny — od przebudowy do wieczornego meczu.','Film: athletics stadium — from rebuild to evening match.'):f==='film4'?t('Film: stadion żużlowy — od starego obiektu do wieczornego wyścigu.','Film: speedway stadium — from old venue to evening race.'):t('Film: wizualizacja wideo stadionu.','Film: stadium video visualisation.'))+'"></video>'
+ +(scrub?'<div class="v-scrub" data-vscrub aria-hidden="true"></div>':'')
  +'<button class="v-close" type="button" data-vclose aria-label="'+t('Zamknij pełny ekran','Close fullscreen')+'">✕</button></div>'
  +'<figcaption class="v-cap">'
   +'<div class="v-controls">'
@@ -610,7 +621,7 @@ function initOneVideo(v){
   };
   const start=async()=>{ if(!filmLoaded){ await loadFilm(); } if(v.ended)v.currentTime=0; v.play().catch(()=>{}); };
   if(playBtn)playBtn.addEventListener('click',()=>{ if(v.paused||v.ended)start(); else v.pause(); });
-  v.addEventListener('play',()=>{ document.querySelectorAll('.stadium-video').forEach(o=>{if(o!==v&&!o.paused)o.pause();}); v.controls=true; if(fig)fig.classList.add('v-started'); sync(); });
+  v.addEventListener('play',()=>{ document.querySelectorAll('.stadium-video').forEach(o=>{if(o!==v&&!o.paused)o.pause();}); if(!v.dataset.scrub)v.controls=true; if(fig)fig.classList.add('v-started'); sync(); });
   v.addEventListener('pause',sync);
   v.addEventListener('ended',sync);
   /* Pressing the logo poster starts the film. Once started, clicks
@@ -618,28 +629,96 @@ function initOneVideo(v){
   let dragged=false;
   if(v.dataset.scrub){
     /* Relative finger rotation (Greg, 2026-12-19): the film never
-       plays by itself. Holding a finger on it pauses playback and
-       dragging left/right moves the model only as far as the finger
-       moves, from wherever it was when the finger went down. */
+       plays by itself. A dedicated transparent overlay (.v-scrub)
+       sits over the film and captures every pointer event, so the
+       poster and native controls can never steal the finger or
+       toggle playback. Holding pauses; dragging left/right moves
+       the model only as far as the finger moves, from wherever it
+       was when the finger went down. Playback is only via the
+       Odtwórz button below the film. */
+    const overlay=fig?fig.querySelector('[data-vscrub]'):null;
+    const target=overlay||v;
     let scrubbing=false,startX=0,startTime=0,lastDx=0;
+    /* Pinch zoom (Greg, CAD-like handling): two fingers scale the
+       film 1x-2.5x and move it within bounds; one finger still
+       rotates. Double-tap resets the zoom. Touch never plays. */
+    let zoomScale=1,panX=0,panY=0;
+    const pointers=new Map();
+    let pinching=false,pinchStartDist=0,pinchStartScale=1,pinchStartMid=null,pinchStartPan=null;
+    let lastTapAt=0;
+    const applyZoom=()=>{ const w=v.offsetWidth||1,h=v.offsetHeight||1;
+      const maxX=Math.max(0,(zoomScale-1)*w/2),maxY=Math.max(0,(zoomScale-1)*h/2);
+      panX=Math.min(maxX,Math.max(-maxX,panX)); panY=Math.min(maxY,Math.max(-maxY,panY));
+      v.style.transformOrigin='center center';
+      v.style.transform=(zoomScale>1||panX||panY)?('translate('+panX+'px,'+panY+'px) scale('+zoomScale+')'):''; };
+    const resetZoom=()=>{ zoomScale=1; panX=0; panY=0;
+      v.style.transition='transform .18s ease'; applyZoom();
+      setTimeout(()=>{v.style.transition='';},200); };
     const ensureLoaded=async()=>{ if(!filmLoaded){ await loadFilm();
-        if(!v.duration)await new Promise(r=>{v.addEventListener('loadedmetadata',r,{once:true}); setTimeout(r,4000);}); } };
-    const applyDrag=()=>{ if(!v.duration)return;
-      const width=v.getBoundingClientRect().width||1;
+        if(!v.duration)await new Promise(r=>{v.addEventListener('loadedmetadata',r,{once:true}); setTimeout(r,6000);}); } };
+    const applyDrag=()=>{ if(!v.duration||!isFinite(v.duration))return;
+      const width=v.offsetWidth||1;
       const delta=lastDx/width*v.duration/2.5;
-      v.currentTime=Math.min(v.duration,Math.max(0,startTime+delta)); };
-    v.addEventListener('pointerdown',e=>{ scrubbing=true; dragged=false;
-      startX=e.clientX; lastDx=0; startTime=filmLoaded?v.currentTime:0; v.pause(); sync();
-      try{v.setPointerCapture(e.pointerId);}catch(_){}
-      ensureLoaded().then(()=>{ if(scrubbing){ v.pause(); applyDrag(); } }); });
-    v.addEventListener('pointermove',e=>{ if(!scrubbing)return;
+      const tNew=Math.min(v.duration-0.05,Math.max(0,startTime+delta));
+      if(Math.abs(v.currentTime-tNew)>0.01){ try{v.currentTime=tNew;}catch(_){} } };
+    const pinchGeom=()=>{ const pts=[...pointers.values()];
+      return {dist:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)||1,
+              mid:{x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2}}; };
+    const onDown=e=>{ e.preventDefault();
+      pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      try{target.setPointerCapture(e.pointerId);}catch(_){}
+      v.pause(); sync();
+      if(pointers.size===2){ pinching=true; scrubbing=false; dragged=true;
+        const g=pinchGeom(); pinchStartDist=g.dist; pinchStartScale=zoomScale;
+        pinchStartMid=g.mid; pinchStartPan={x:panX,y:panY}; return; }
+      if(pointers.size>2)return;
+      scrubbing=true; dragged=false;
+      startX=e.clientX; lastDx=0; startTime=filmLoaded?v.currentTime:0;
+      ensureLoaded().then(()=>{ v.pause(); if(scrubbing||dragged)applyDrag(); sync(); }); };
+    const onMove=e=>{ if(!pointers.has(e.pointerId))return; e.preventDefault();
+      pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      v.pause();
+      if(pinching&&pointers.size>=2){ const g=pinchGeom();
+        zoomScale=Math.min(2.5,Math.max(1,pinchStartScale*g.dist/pinchStartDist));
+        panX=pinchStartPan.x+(g.mid.x-pinchStartMid.x);
+        panY=pinchStartPan.y+(g.mid.y-pinchStartMid.y);
+        applyZoom(); return; }
+      if(!scrubbing)return;
       lastDx=e.clientX-startX; if(Math.abs(lastDx)>4)dragged=true;
-      v.pause(); applyDrag(); });
-    const endScrub=()=>{ if(!scrubbing)return; scrubbing=false; v.pause();
+      applyDrag(); };
+    const endScrub=e=>{ if(e)e.preventDefault();
+      const wasPinching=pinching;
+      if(e)pointers.delete(e.pointerId);
+      if(pinching&&pointers.size<2){ pinching=false;
+        if(zoomScale<=1.02)resetZoom(); }
+      if(pointers.size===1&&wasPinching){ /* remaining finger keeps
+          rotating from here, without a jump */
+        const pt=[...pointers.values()][0];
+        scrubbing=true; startX=pt.x; lastDx=0; startTime=v.currentTime; return; }
+      if(pointers.size>0)return;
+      if(scrubbing&&!dragged){ const now=Date.now();
+        if(now-lastTapAt<320){ resetZoom(); lastTapAt=0; } else lastTapAt=now; }
+      scrubbing=false; v.pause();
       if(fig)fig.classList.add('v-started'); sync();
       setTimeout(()=>{dragged=false;},350); };
-    v.addEventListener('pointerup',endScrub);
-    v.addEventListener('pointercancel',endScrub);
+    target.addEventListener('pointerdown',onDown);
+    target.addEventListener('pointermove',onMove);
+    target.addEventListener('pointerup',endScrub);
+    target.addEventListener('pointercancel',endScrub);
+    /* Belt and braces for older Android WebViews: stop the browser
+       turning the drag into a scroll or a tap-to-play. */
+    target.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+    target.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+    target.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();});
+    /* Load the film (paused) as it approaches the screen, so the
+       first finger drag rotates immediately instead of waiting for
+       the download. */
+    if(fig&&'IntersectionObserver' in window){
+      const io=new IntersectionObserver(es=>{ es.forEach(en=>{
+        if(en.isIntersecting){ io.disconnect(); ensureLoaded().then(()=>{v.pause();sync();}); } }); },
+        {rootMargin:'300px 0px'});
+      io.observe(fig);
+    }
   }
   v.addEventListener('click',()=>{ if(dragged||v.dataset.scrub)return; if(!v.controls)start(); });
   const pseudo=on=>{ if(fig)fig.classList.toggle('v-pseudo',on);
