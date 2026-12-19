@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- iss-version: 2026-12-19-partner-logo-only-10 -->
+<!-- iss-version: 2026-12-19-partner-logo-only-11 -->
 <meta name="description" content="Innovate Stadia Systems Poland — stadiony i areny w technologii modułowej. Wyłączny partner Innovate Stadia Ltd w Polsce.">
 <link rel="icon" href="assets/icon-bw.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-bw.svg">
@@ -455,7 +455,7 @@ const IMG={hero_stadium:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
 let L='pl';
 const t=(a,b)=>L==='pl'?a:b;
 const NAV=[['home','Strona główna','Home'],['o-firmie','O firmie','About'],['inzynieria','Inżynieria','Engineering'],['projekty','Projekty','Projects'],['partnerzy','Partnerzy','Partners'],['aktualnosci','Aktualności','News'],['kontakt','Wyślij zapytanie','Enquiry']];
-const LG=[['Innovate Stadia','l_is',46,'https://innovatestadia.com'],['Tilea Systems','l_tilea',34,'https://tilea.systems'],['AWL','l_awl',64,'https://awl.ie'],['GB Consultancy Group','l_gb',66,'https://gbconsultancy.group'],['ALDEKON','l_aldekon',44,'https://aldekon.com'],['BRISK','l_brisk',36,'https://www.kappture.com/hardware/brisk/'],['ALEHALE','l_alehale',44,'https://www.alehale.pl']];
+const LG=[['Innovate Stadia','l_is',46,'https://innovatestadia.com'],['Tilea Systems','l_tilea',34,'https://tilea.systems'],['AWL','l_awl',64,'https://awl.ie'],['GB Consultancy Group','l_gb',66,'https://gbconsultancy.group'],['ALDEKON','l_aldekon',44,'https://aldekon.com'],['BRISK','l_brisk',36,'https://www.kappture.com/hardware/brisk/'],['ALEHALE','l_alehale',44,'https://alehale.pl/konstrukcje-stalowe/']];
 const logoImg=(n,k,h)=>k==='l_brisk'?'<span class="brisk">BRISK</span>':'<img src="'+IMG[k]+'" alt="'+n+'" style="height:'+h+'px">';
 const logos=()=>'<div class="pm" data-r><div class="tr">'+[0,1,2,3].map(()=>LG.map(([n,k,h,u])=>'<a class="lg" href="'+u+'" target="_blank" rel="noopener" aria-label="'+n+'">'+logoImg(n,k,h)+'</a>').join('')).join('')+'</div></div>';
 const cta=()=>'<section class="cta-band"><img class="bgimg" src="'+IMG.arena+'" alt="" loading="lazy"><div class="wrap cta-in"><span class="eyebrow" data-r>'+t('Co dalej?','What’s next?')+'</span><h2 data-r>'+t('Opisz nam swój obiekt — wrócimy z propozycją.','Tell us about your venue — we’ll come back with a proposal.')+'</h2><p class="lead" data-r>'+t('Zapraszamy inwestorów, architektów i przedstawicieli samorządów. Nasz zespół w Warszawie odpowiada na zapytania dotyczące technologii modułowej oraz przeliczeń konstrukcyjnych.','Investors, architects and municipalities are welcome. Our Warsaw team answers enquiries on modular technology and structural calculations.')+'</p><div class="btns" data-r><a class="btn p" href="#kontakt">'+t('Wyślij zapytanie','Send an enquiry')+'</a></div></div></section>';
@@ -815,5 +815,5 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 addEventListener('hashchange',render);
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=20261219-alehale').catch(function(){})}</script></body>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=20261219-alehale11').catch(function(){})}</script></body>
 </html>
