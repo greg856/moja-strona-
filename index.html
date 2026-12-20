@@ -472,6 +472,7 @@ a.lg:hover{border-color:var(--cyan)}
 }
 /* Smaller equal venue-type cards 2026-12-20 — same font system as rest of site (Archivo / .cap), no font changes */
 .explorer-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#stadiony-projekty,#akademie-projekty,#hale-projekty,#trybuny-projekty{scroll-margin-top:110px}
 .explorer-grid .pcard{display:flex;flex-direction:column;min-width:0}
 .explorer-grid .cap{display:flex;flex-direction:column;flex:1}
 .explorer-grid .cap h3{min-height:2.4em}
@@ -555,12 +556,12 @@ const projectVideos=()=>'<div class="proj-videos">'
 
 /* Object explorer: tap a venue type, the stage image and caption change. */
 const EX=()=>[
- ['arena',t('Stadiony','Stadiums'),t('Całe stadiony i areny w technologii modułowej — od szkicu konstrukcyjnego po ostatni panel elewacyjny.','Entire stadiums and arenas in modular technology — from the first structural sketch to the last facade panel.')],
- ['stand',t('Trybuny','Stands'),t('Pojedyncze, zadaszone trybuny z prefabrykacją, przeszkleniem i zapleczem — także jako rozbudowa istniejącego obiektu.','Single covered stands with prefabrication, glazing and facilities — also as an extension of an existing venue.')],
- ['p_hala_pneumatyczna',t('Hale pneumatyczne','Air-supported domes'),t('Całoroczne hale nad boiskami, kortami, lodowiskami i basenami — realizacje partnerów sieci Innovate Stadia.','Year-round domes over pitches, courts, ice rinks and pools — delivered by partners in the Innovate Stadia network.')],
- ['p_academy_dome',t('Akademie piłkarskie','Football academies'),t('Pełny zakres projektowania akademii piłkarskich — od koncepcji i wizualizacji po dokumentację projektową.','The full scope of football academy design — from concept and visualisation to design documentation.')]
+ ['arena','propozycje-projekty',t('Stadiony','Stadiums'),t('Całe stadiony i areny w technologii modułowej — od szkicu konstrukcyjnego po ostatni panel elewacyjny.','Entire stadiums and arenas in modular technology — from the first structural sketch to the last facade panel.')],
+ ['p_academy_dome','akademie-projekty',t('Akademie piłkarskie','Football academies'),t('Pełny zakres projektowania akademii piłkarskich — od koncepcji i wizualizacji po dokumentację projektową.','The full scope of football academy design — from concept and visualisation to design documentation.')],
+ ['p_hala_pneumatyczna','realizacje-projekty',t('Hale pneumatyczne','Air-supported domes'),t('Całoroczne hale nad boiskami, kortami, lodowiskami i basenami — realizacje partnerów sieci Innovate Stadia.','Year-round domes over pitches, courts, ice rinks and pools — delivered by partners in the Innovate Stadia network.')],
+ ['stand','realizacje-projekty',t('Trybuny','Stands'),t('Pojedyncze, zadaszone trybuny z prefabrykacją, przeszkleniem i zapleczem — także jako rozbudowa istniejącego obiektu.','Single covered stands with prefabrication, glazing and facilities — also as an extension of an existing venue.')]
 ];
-const explorer=()=>'<div class="g4 explorer-grid">'+EX().map(([k,h,d])=>fig(k,h,d,'#projekty',t('Zobacz projekt','View project'))).join('')+'</div>';
+const explorer=()=>'<div class="g4 explorer-grid">'+EX().map(([k,g,h,d])=>fig(k,h,d)).join('')+'</div>';
 
 const P={
 home:()=>'<section class="hero"><div class="hero-bg" role="img" aria-label="'+t('Model stadionu w technologii modułowej — wizualizacja 3D/BIM','Stadium model in modular technology — 3D/BIM visualisation')+'"></div><div class="wrap hero-in"><div class="hero-copy">'
@@ -575,13 +576,13 @@ home:()=>'<section class="hero"><div class="hero-bg" role="img" aria-label="'+t(
  +'<a class="strip-it" href="#inzynieria"><b>'+t('Technologia <em>kompozytowa</em>','<em>Composite</em> technology')+'</b><span>'+t('Lżej niż beton, z mniejszym śladem węglowym','Lighter than concrete, with a smaller carbon footprint')+'</span><i class="go">'+t('Inżynieria','Engineering')+' →</i></a>'
  +'<a class="strip-it" href="#projekty"><b>'+t('Standard <em>UEFA/FIFA</em>','<em>UEFA/FIFA</em> standard')+'</b><span>'+t('Trybuny, stadiony i hale klasy UEFA/FIFA','UEFA/FIFA-class stands, stadiums and halls')+'</span><i class="go">'+t('Projekty','Projects')+' →</i></a>'
  +'</div></div>'
- +'<section class="sec" id="wizualizacja"><div class="wrap">'+secHead(t('Wizualizacja projektu','Project visualisation'),t('Zobacz swój projekt — od pustego terenu do gotowego obiektu.','See your project — from empty site to finished facility.'),'')
+ +'<section class="sec" id="wizualizacja"><div class="wrap">'+secHead(t('Wizualizacja projektu','Project visualisation'),t('Cyfrowy model obiektu sportowego.','Digital model of a sports venue.'),'')
  +projectVideos()+'</div></section>'
  +'<section class="sec soft"><div class="wrap">'+secHead(t('Czym się zajmujemy','What we do'),t('Trzy obszary, jeden partner od szkicu do montażu.','Three areas, one partner from sketch to assembly.'),'')
  +'<div class="g3"><div class="card" data-r><span class="card-mark" aria-hidden="true"></span><h3>'+t('Nowe stadiony i trybuny','New stadiums and stands')+'</h3><p>'+t('Od pojedynczych trybun po całe stadiony i hale — projekt, prefabrykacja i montaż.','From single stands to entire stadiums and halls — design, prefabrication and assembly.')+'</p><a class="m" href="#projekty">'+t('Projekty →','Projects →')+'</a></div>'
  +'<div class="card" data-r><span class="card-mark" aria-hidden="true"></span><h3>'+t('Systemy modułowe i kompozytowe','Modular and composite systems')+'</h3><p>'+t('Kompozytowa technologia zamiast betonu: lżejsza, odporna na korozję, ogień i obciążenia wybuchowe SDOF.','Composite technology instead of concrete: lighter, resistant to corrosion, fire and SDOF blast loads.')+'</p><a class="m" href="#inzynieria">'+t('Inżynieria →','Engineering →')+'</a></div>'
  +'<div class="card" data-r><span class="card-mark" aria-hidden="true"></span><h3>'+t('Modernizacje obiektów','Venue upgrades')+'</h3><p>'+t('Rozbudowa istniejących obiektów, bez rozbiórki, z pełnym modelem 3D/BIM.','Extending existing venues without demolition, with a full 3D/BIM model.')+'</p><a class="m" href="#kontakt">'+t('Zapytaj →','Ask →')+'</a></div></div></div></section>'
- +'<section class="sec"><div class="wrap">'+secHead(t('Rodzaje obiektów','Venue types'),t('Wybierz obiekt i zobacz, jak wygląda.','Pick a venue type and see what it looks like.'),'')
+ +'<section class="sec"><div class="wrap">'+secHead(t('Rodzaje obiektów','Venue types'),t('Stadiony, akademie piłkarskie, hale pneumatyczne, trybuny.','Stadiums, football academies, air-supported domes, stands.'),'')
  +explorer()+'</div></section>'
  +'<section class="sec soft" id="proc"><div class="wrap">'+secHead(t('Jak pracujemy','How we work'),t('Cztery kroki od zapytania do gotowego obiektu.','Four steps from enquiry to finished venue.'),'')
  +'<div class="g4">'+[[t('Zapytanie','Enquiry'),t('Opisujesz obiekt i potrzeby. Odpowiadamy z propozycją.','You describe the venue and needs. We reply with a proposal.')],[t('Koncepcja 3D/BIM','3D/BIM concept'),t('Pełne modelowanie i przeliczenia konstrukcyjne.','Full modelling and structural calculations.')],[t('Prefabrykacja','Prefabrication'),t('Produkcja off-site — krótszy czas na budowie.','Off-site production — less time on site.')],[t('Montaż','Assembly'),t('Szybki montaż i oddanie obiektu.','Fast assembly and handover.')]].map(([h,p],i)=>{const d=[['#kontakt',t('Wyślij zapytanie','Send an enquiry')],['#inzynieria',t('Inżynieria','Engineering')],['#inzynieria',t('Inżynieria','Engineering')],['#projekty',t('Projekty','Projects')]][i];
@@ -600,16 +601,18 @@ inzynieria:()=>hd(t('Inżynieria','Engineering'),t('Kompozyty zamiast betonu.','
  +'<section class="sec"><div class="wrap"><div class="g4">'+[[t('Lżej niż beton','Lighter than concrete'),t('Kompozytowa technologia zamiast betonu','Composite technology instead of concrete')],[t('Odporność ogniowa','Fire resistance'),t('Materiał odporny na ogień','Fire-resistant material')],[t('Obciążenia SDOF','SDOF loading'),t('Odporność na obciążenia wybuchowe','Resistance to blast loads')],[t('Bez korozji','No corrosion'),t('Materiał odporny na korozję','Corrosion-resistant material')]].map(([a,b])=>'<div class="card" data-r><div class="big-word">'+a+'</div><p style="margin-top:16px">'+b+'</p></div>').join('')+'</div>'
  +'</div></section>'
  +cta(),
-projekty:()=>hd(t('Projekty','Projects'),t('Propozycje i realizacje.','Proposals and delivered venues.'),t('Nasze propozycje oraz obiekty zrealizowane przez partnerów sieci Innovate Stadia.','Our proposals and venues delivered by partners in the Innovate Stadia network.'))
- +'<section class="sec"><div class="wrap">'+secHead(t('Rodzaje obiektów','Venue types'),t('Wybierz obiekt i zobacz, jak wygląda.','Pick a venue type and see what it looks like.'),'')
+projekty:()=>'<section class="ph"><div class="wrap"><span class="eyebrow" data-r>'+t('Projekty','Projects')+'</span><h1 data-r style="max-width:none">'+t('Propozycje i realizacje.','Proposals and delivered venues.')+'</h1><p class="lead" data-r style="max-width:none">'+t('Nasze propozycje oraz obiekty zrealizowane przez partnerów sieci Innovate Stadia.','Our proposals and venues delivered by partners in the Innovate Stadia network.')+'</p></div></section>'
+ +'<section class="sec"><div class="wrap">'+secHead(t('Rodzaje obiektów','Venue types'),t('Stadiony, akademie piłkarskie, hale pneumatyczne, trybuny.','Stadiums, football academies, air-supported domes, stands.'),'')
  +explorer()+'</div></section>'
- +'<section class="sec soft"><div class="wrap">'+secHead(t('Akademie piłkarskie — projektowanie i wykonawstwo','Football academies — design and construction'),t('Akademie piłkarskie — od projektu do realizacji.','Football academies — from design to delivery.'),'')
+ +'<section class="sec soft" id="stadiony-projekty"><div class="wrap">'+secHead(t('Stadiony','Stadiums'),t('Koncepcja stadionu, planowanie i wizualizacja 3D/BIM.','Stadium concept, planning and 3D/BIM visualisation.'),t('Nasze propozycje oraz obiekty zrealizowane przez partnerów sieci Innovate Stadia.','Our proposals and venues delivered by partners in the Innovate Stadia network.'))
+ +'<div class="g3">'+PO().filter(x=>['render','sketch'].includes(x[0])).map(([k,h,s2])=>fig(k,h,s2,'#kontakt',t('Wyślij zapytanie','Send an enquiry'))).join('')+PP().filter(x=>['arena','p_night'].includes(x[0])).map(([k,h,s2])=>fig(k,h,s2,'#partnerzy',t('Partnerzy','Partners'))).join('')+'</div></div></section>'
+ +'<section class="sec" id="akademie-projekty"><div class="wrap">'+secHead(t('Akademie piłkarskie — projektowanie i wykonawstwo','Football academies — design and construction'),t('Akademie piłkarskie — od projektu do realizacji.','Football academies — from design to delivery.'),'')
  +'<div class="g3 academy-grid">'+fig('p_academy_night',t('Akademia piłkarska — kompleks boisk','Football academy — pitch complex'),t('Projekt akademii — faza projektowa','Academy project — design phase'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+fig('p_academy_dome',t('Akademia piłkarska z halą pneumatyczną','Football academy with air dome'),t('Projekt akademii — faza projektowa','Academy project — design phase'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+fig('p_wayside_celtic',t('Akademia piłkarska — kompleks boisk 4G','Football academy — 4G pitch complex'),t('Zrealizowany projekt','Completed project'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+'</div>'
- +'<p class="lead" data-r style="margin-top:20px">'+t('Specjalizujemy się nie tylko w halach pneumatycznych, ale także w obiektach sportowych, takich jak akademie piłkarskie. Oferujemy pełny zakres projektowania i wykonawstwa akademii piłkarskich — od koncepcji i wizualizacji, przez dokumentację projektową, po realizację inwestycji.','We specialise not only in air-supported domes, but also in sports facilities such as football academies. We offer the full scope of football academy design and construction — from concept and visualisation, through design documentation, to project delivery.')+'</p></div></section>'
- +'<section class="sec"><div class="wrap">'+secHead(t('Proponowane projekty','Proposed projects'),t('Nasze propozycje.','Our proposals.'),'')
- +'<div class="g3">'+PO().map(([k,h,s])=>fig(k,h,s,'#kontakt',t('Wyślij zapytanie','Send an enquiry'))).join('')+'</div></div></section>'
- +'<section class="sec soft"><div class="wrap">'+secHead(t('Realizacje partnerów','Partner projects'),t('Obiekty zrealizowane przez naszych partnerów.','Venues delivered by our partners.'),t('Poniższe obiekty zrealizowali partnerzy sieci Innovate Stadia.','The venues below were delivered by partners in the Innovate Stadia network.'))
- +'<div class="g3">'+PP().map(([k,h,s])=>fig(k,h,s,'#partnerzy',t('Partnerzy','Partners'))).join('')+'</div></div></section>'+cta(),
+ +'<p class="lead" data-r style="margin-top:20px;max-width:none">'+t('Specjalizujemy się nie tylko w halach pneumatycznych, ale także w obiektach sportowych, takich jak akademie piłkarskie. Oferujemy pełny zakres projektowania i wykonawstwa akademii piłkarskich — od koncepcji i wizualizacji, przez dokumentację projektową, po realizację inwestycji.','We specialise not only in air-supported domes, but also in sports facilities such as football academies. We offer the full scope of football academy design and construction — from concept and visualisation, through design documentation, to project delivery.')+'</p></div></section>'
+ +'<section class="sec soft" id="hale-projekty"><div class="wrap">'+secHead(t('Hale pneumatyczne','Air-supported domes'),t('Wizualizacje hal oraz obiekty zrealizowane przez partnerów.','Dome visualisations and venues delivered by partners.'),'')
+ +'<div class="g3">'+PO().filter(x=>x[0]==='hero').map(([k,h,s2])=>fig(k,h,s2,'#kontakt',t('Wyślij zapytanie','Send an enquiry'))).join('')+PP().filter(x=>['p_padel','p_ice','p_pool','dome'].includes(x[0])).map(([k,h,s2])=>fig(k,h,s2,'#partnerzy',t('Partnerzy','Partners'))).join('')+'</div></div></section>'
+ +'<section class="sec" id="trybuny-projekty"><div class="wrap">'+secHead(t('Trybuny','Stands'),t('Zadaszone trybuny modułowe — propozycje i realizacje partnerów.','Covered modular stands — proposals and partner deliveries.'),'')
+ +'<div class="g3">'+PP().filter(x=>['p_stand2','stand','p_kiosk'].includes(x[0])).map(([k,h,s2])=>fig(k,h,s2,'#partnerzy',t('Partnerzy','Partners'))).join('')+'</div></div></section>'+cta(),
 partnerzy:()=>hd(t('Partnerzy','Partners'),t('Sieć partnerów globalnych.','A global partner network.'),t('Wspólne doświadczenie międzynarodowe w projektowaniu i budowie aren.','Shared international experience in designing and building arenas.'))
  +'<section class="sec"><div class="wrap">'+logos()
  +'<div class="g3" style="margin-top:clamp(24px,3.5vh,40px)">'+LG.filter(x=>!x[4]).map(([n,k,h,u])=>'<div class="card" data-r style="padding:20px 22px 18px"><div class="plg" style="min-height:72px;margin-bottom:6px">'+logoImg(n,k,h)+'</div>'+(u?'<a class="m" href="'+u+'" target="_blank" rel="noopener">'+u.replace('https://','')+' ↗</a>':'')+'</div>').join('')+'</div></div></section>'+cta(),
@@ -838,13 +841,14 @@ function render(){
    +'<div><h4>'+t('Grupa i Partnerzy','Group & Partners')+'</h4><a href="https://innovatestadia.com" target="_blank" rel="noopener">Innovate Stadia ↗</a><a href="https://awl.ie/" target="_blank" rel="noopener">AWL ↗</a><a href="https://tilea.systems" target="_blank" rel="noopener">Tilea Systems ↗</a><a href="https://gbconsultancy.group" target="_blank" rel="noopener">GB Consultancy Group ↗</a><a href="https://aldekon.com" target="_blank" rel="noopener">ALDEKON ↗</a><a href="https://www.kappture.com/hardware/brisk/" target="_blank" rel="noopener">BRISK ↗</a></div>'
     +'<div class="copy"><span>© 2026 Innovate Stadia Systems Poland Sp. z o.o.</span></div>';
   window.scrollTo(0,0);
+  if(window.__pendingGo){const el=document.getElementById(window.__pendingGo);window.__pendingGo=null;if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),60);}
   anim();
   initExplorer();
   initVideo();
 }
 document.getElementById('lang').onclick=()=>{L=L==='pl'?'en':'pl';render();};
 document.getElementById('bg').onclick=()=>document.getElementById('links').classList.toggle('open');
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-go]');if(a){e.preventDefault();const el=document.getElementById(a.dataset.go);if(el)el.scrollIntoView({behavior:'smooth'});}});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-go]');if(a){e.preventDefault();const el=document.getElementById(a.dataset.go);if(el)el.scrollIntoView({behavior:'smooth'});else{window.__pendingGo=a.dataset.go;const href=a.getAttribute('href');if(href&&location.hash!==href)location.hash=href;else render();}}});
 addEventListener('hashchange',render);
 render();
 </script>
