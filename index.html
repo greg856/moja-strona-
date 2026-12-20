@@ -163,10 +163,11 @@ nav.main a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4p
 .sec-head .lead{justify-self:end}
 @media(max-width:860px){.sec-head{grid-template-columns:1fr}.sec-head .lead{justify-self:start}}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px)}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,26px)}
-@media(max-width:1020px){.g4{grid-template-columns:1fr 1fr}}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,26px)}
+@media(max-width:1280px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.g3{grid-template-columns:1fr}}
-@media(max-width:560px){.g4{grid-template-columns:1fr}}
+@media(max-width:560px){.g4{grid-template-columns:minmax(0,1fr)}}
+.g4 .card{min-width:0}
 
 /* glass depth cards */
 .card{position:relative;border:1px solid var(--line-soft);border-radius:22px;padding:28px 26px 26px;
@@ -193,7 +194,7 @@ nav.main a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4p
   box-shadow:0 0 12px rgba(var(--accent-rgb),.9)}
 .card-mark::after{content:"";width:56px;height:1px;
   background:linear-gradient(90deg,rgba(var(--accent-rgb),.55),rgba(var(--accent-rgb),0))}
-.big-word{font-size:clamp(1.9rem,3vw,2.7rem);font-weight:660;font-variation-settings:"wdth" 114;line-height:1.08;
+.big-word{font-size:clamp(1.65rem,2.4vw,2.35rem);font-weight:660;font-variation-settings:"wdth" 114;line-height:1.08;min-height:2.16em;overflow-wrap:break-word;hyphens:auto;
   background:linear-gradient(95deg,var(--accent-pale),var(--cyan) 55%,var(--royal));-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ---------- stadium visualisation video: the whole 16:9 frame in its
