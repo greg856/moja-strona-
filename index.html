@@ -465,6 +465,8 @@ a.lg:hover{border-color:var(--cyan)}
  .proj-videos .v-stage{aspect-ratio:16/9;width:100%;flex:none}
  .proj-videos .v-stage video{width:100%;height:100%;aspect-ratio:16/9;object-fit:contain}
  .proj-videos .v-cap{flex:1;min-height:118px;display:flex;flex-direction:column;justify-content:flex-end}
+ .academy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .academy-grid .cap h3{min-height:2.4em}
 }
 </style>
 </head>
@@ -599,7 +601,7 @@ projekty:()=>hd(t('Projekty','Projects'),t('Propozycje i realizacje.','Proposals
  +'<section class="sec"><div class="wrap">'+secHead(t('Rodzaje obiektów','Venue types'),t('Wybierz obiekt i zobacz, jak wygląda.','Pick a venue type and see what it looks like.'),'')
  +explorer()+'</div></section>'
  +'<section class="sec soft"><div class="wrap">'+secHead(t('Akademie piłkarskie — projektowanie i wykonawstwo','Football academies — design and construction'),t('Akademie piłkarskie — od projektu do realizacji.','Football academies — from design to delivery.'),'')
- +'<div class="g3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">'+fig('p_academy_night',t('Akademia piłkarska — kompleks boisk','Football academy — pitch complex'),t('Projekt akademii — faza projektowa','Academy project — design phase'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+fig('p_academy_dome',t('Akademia piłkarska z halą pneumatyczną','Football academy with air dome'),t('Projekt akademii — faza projektowa','Academy project — design phase'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+fig('p_wayside_celtic',t('Akademia piłkarska — kompleks boisk 4G','Football academy — 4G pitch complex'),t('Zrealizowany projekt','Completed project'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+'</div>'
+ +'<div class="g3 academy-grid">'+fig('p_academy_night',t('Akademia piłkarska — kompleks boisk','Football academy — pitch complex'),t('Projekt akademii — faza projektowa','Academy project — design phase'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+fig('p_academy_dome',t('Akademia piłkarska z halą pneumatyczną','Football academy with air dome'),t('Projekt akademii — faza projektowa','Academy project — design phase'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+fig('p_wayside_celtic',t('Akademia piłkarska — kompleks boisk 4G','Football academy — 4G pitch complex'),t('Zrealizowany projekt','Completed project'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+'</div>'
  +'<p class="lead" data-r style="margin-top:20px">'+t('Specjalizujemy się nie tylko w halach pneumatycznych, ale także w obiektach sportowych, takich jak akademie piłkarskie. Oferujemy pełny zakres projektowania i wykonawstwa akademii piłkarskich — od koncepcji i wizualizacji, przez dokumentację projektową, po realizację inwestycji.','We specialise not only in air-supported domes, but also in sports facilities such as football academies. We offer the full scope of football academy design and construction — from concept and visualisation, through design documentation, to project delivery.')+'</p></div></section>'
  +'<section class="sec"><div class="wrap">'+secHead(t('Proponowane projekty','Proposed projects'),t('Nasze propozycje.','Our proposals.'),'')
  +'<div class="g3">'+PO().map(([k,h,s])=>fig(k,h,s,'#kontakt',t('Wyślij zapytanie','Send an enquiry'))).join('')+'</div></div></section>'
