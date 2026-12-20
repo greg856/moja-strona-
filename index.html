@@ -571,7 +571,7 @@ const NEWS=[
   textEn:'In April, the Innovate Stadia Poland team visited the Tilea headquarters to explore the possibilities and see the factory up close. The professionalism and scale of the plant made a huge impression on us — it is one of the best factories in this industry in Europe. We are honoured to be able to work with such a partner.',
   link:''}
 ];
-const newsVideo=(n)=>'<figure class="viewer news-viewer"><div class="v-stage"><video class="stadium-video" data-film="'+n.video+'" data-autoplay="1" poster="'+IMG[n.img]+'" autoplay muted loop playsinline preload="auto" aria-label="'+t('Film: wizyta w firmie partnerskiej ALEHALE.','Film: visit to our partner company ALEHALE.')+'"></video><button class="v-close" type="button" data-vclose aria-label="'+t('Zamknij pełny ekran','Close fullscreen')+'">✕</button></div><figcaption class="v-cap"><div class="v-controls"><button class="v-btn" type="button" data-vfull>'+t('Pełny ekran','Fullscreen')+'</button></div></figcaption></figure>';
+const newsVideo=(n)=>'<figure class="viewer news-viewer"><div class="v-stage"><video class="stadium-video" data-film="'+n.video+'" data-autoplay="1" poster="'+IMG[n.img]+'" autoplay muted loop playsinline preload="auto" aria-label="'+t('Film: wizyta w firmie partnerskiej ALEHALE.','Film: visit to our partner company ALEHALE.')+'"></video></div></figure>';
 const newsCards=(more)=>'<div class="news-grid">'+NEWS.map(n=>'<article class="news-card" data-r>'+(n.video?newsVideo(n):'<div class="news-photo"><img src="'+IMG[n.img]+'" alt="'+t(n.titlePl,n.titleEn)+'" loading="lazy"></div>')+'<div class="news-body"><div class="news-date">'+t(n.datePl,n.dateEn)+'</div><h3>'+t(n.titlePl,n.titleEn)+'</h3><p>'+t(n.textPl,n.textEn)+'</p>'+(n.link?'<a class="news-link" href="'+n.link+'" target="_blank" rel="noopener">'+t('Zobacz więcej ↗','Read more ↗')+'</a>':(more?'<a class="news-link" href="#aktualnosci">'+t('Wszystkie aktualności →','All news →')+'</a>':''))+'</div></article>').join('')+'</div>';
 const secHead=(e,h,l)=>'<div class="sec-head"><div><span class="eyebrow" data-r>'+e+'</span><h2 data-r>'+h+'</h2></div>'+(l?'<p class="lead" data-r>'+l+'</p>':'<span></span>')+'</div>';
 
@@ -697,7 +697,7 @@ function initOneVideo(v){
     try{
       const wide=innerWidth>900 && !matchMedia('(pointer: coarse)').matches;
       const base={'film1':'projekt1-model-3d','film2':'zobacz-swoj-projekt','film3':'projekt3-stadion-lekkoatletyczny','film4':'projekt4-stadion-zuzlowy','projekt2':'projekt2-przekroj','projekt3':'projekt3-akademia-model-smooth','akademia':'akademia-film','alehale':'alehale-flash'}[v.dataset.film]||'projekt1-model-3d';
-      const files=base==='alehale-flash'?['assets/'+base+'.mp4.b64.txt']:base==='projekt3-akademia-model-smooth'?(wide?[1,2,3,4].map(i=>'assets/'+base+'.mp4.b64.part'+i+'.txt'):[1,2].map(i=>'assets/'+base+'-mobile.mp4.b64.part'+i+'.txt')):(wide?[1,2,3,4].map(i=>'assets/'+base+'.mp4.b64.part'+i+'.txt'):['assets/'+base+'-mobile.mp4.b64.txt']);
+      const files=base==='alehale-flash'?[1,2,3,4].map(i=>'assets/'+base+'.mp4.b64.part'+i+'.txt'):base==='projekt3-akademia-model-smooth'?(wide?[1,2,3,4].map(i=>'assets/'+base+'.mp4.b64.part'+i+'.txt'):[1,2].map(i=>'assets/'+base+'-mobile.mp4.b64.part'+i+'.txt')):(wide?[1,2,3,4].map(i=>'assets/'+base+'.mp4.b64.part'+i+'.txt'):['assets/'+base+'-mobile.mp4.b64.txt']);
       const b64=(await Promise.all(files.map(async f=>(await (await fetch(f)).text()).trim()))).join('');
       const bin=atob(b64); const bytes=new Uint8Array(bin.length);
       for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
@@ -936,5 +936,5 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 addEventListener('hashchange',render);
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=20261220-alehale1').catch(function(){})}</script></body>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=20261220-alehale6').catch(function(){})}</script></body>
 </html>
