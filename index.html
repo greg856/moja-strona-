@@ -561,7 +561,7 @@ const EX=()=>[
  ['p_hala_pneumatyczna','realizacje-projekty',t('Hale pneumatyczne','Air-supported domes'),t('Całoroczne hale nad boiskami, kortami, lodowiskami i basenami — realizacje partnerów sieci Innovate Stadia.','Year-round domes over pitches, courts, ice rinks and pools — delivered by partners in the Innovate Stadia network.')],
  ['stand','realizacje-projekty',t('Trybuny','Stands'),t('Pojedyncze, zadaszone trybuny z prefabrykacją, przeszkleniem i zapleczem — także jako rozbudowa istniejącego obiektu.','Single covered stands with prefabrication, glazing and facilities — also as an extension of an existing venue.')]
 ];
-const explorer=()=>'<div class="g4 explorer-grid">'+EX().map(([k,g,h,d])=>fig(k,h,d)).join('')+'</div>';
+const explorer=()=>'<div class="g4 explorer-grid">'+EX().map(([k,g,h,d])=>fig(k,h,d,'#kontakt',t('Wyślij zapytanie','Send an enquiry'))).join('')+'</div>';
 
 const P={
 home:()=>'<section class="hero"><div class="hero-bg" role="img" aria-label="'+t('Model stadionu w technologii modułowej — wizualizacja 3D/BIM','Stadium model in modular technology — 3D/BIM visualisation')+'"></div><div class="wrap hero-in"><div class="hero-copy">'
