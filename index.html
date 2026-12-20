@@ -345,10 +345,12 @@ nav.main a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4p
 .news-link:hover{color:var(--white)}
 
 /* ---------- partners marquee ---------- */
-.pm{overflow:hidden;margin-top:8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+.pm{overflow:hidden;margin-top:8px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.tr{display:flex;gap:18px;width:max-content;animation:m 38s linear infinite}
-.pm:hover .tr{animation-play-state:paused}
+.pm.dragging{cursor:grabbing}
+.tr{display:flex;gap:18px;width:max-content;animation:m 38s linear infinite;will-change:transform}
+.pm:hover .tr,.pm:focus-within .tr{animation-play-state:paused}
+.lg img{-webkit-user-drag:none;pointer-events:none}
 .lg{display:flex;align-items:center;justify-content:center;height:108px;padding:0 40px;border:1px solid var(--line-soft);
   border-radius:18px;background:linear-gradient(160deg,rgba(var(--ink-rgb),.6),rgba(var(--ink-rgb),.78));flex:none;
   box-shadow:inset 0 1px 0 rgba(var(--ice-rgb),.25),0 18px 40px rgba(var(--ink-rgb),.5)}
@@ -823,6 +825,39 @@ function initExplorer(){
     document.querySelectorAll('[data-eximg]').forEach(img=>img.classList.toggle('on',+img.dataset.eximg===i));
   }));
 }
+
+function initMarquee(){
+  document.querySelectorAll('.pm').forEach(pm=>{
+    const tr=pm.querySelector('.tr'); if(!tr||pm.dataset.mq)return; pm.dataset.mq='1';
+    pm.querySelectorAll('a,img').forEach(el=>el.draggable=false);
+    let down=false,moved=false,startX=0,base=0,cur=0,timer=null;
+    const period=()=>tr.scrollWidth/2+9;
+    const wrap=x=>{const p=period(); if(!p)return x; x=((x%p)+p)%p; return x===0?0:x-p;};
+    const freeze=()=>{const m=new DOMMatrixReadOnly(getComputedStyle(tr).transform);cur=wrap(m.m41);tr.style.animation='none';tr.style.transform='translateX('+cur+'px)';};
+    const resume=()=>{const p=period(); if(!p)return; const delay=-((-cur)/p*38); tr.style.transform=''; tr.style.animation=''; tr.style.animationDelay=delay+'s';};
+    pm.addEventListener('pointerdown',e=>{
+      if(e.pointerType==='mouse'&&e.button!==0)return;
+      clearTimeout(timer); down=true; moved=false; startX=e.clientX; freeze(); base=cur;
+      pm.classList.add('dragging');
+      try{pm.setPointerCapture(e.pointerId)}catch(err){}
+    });
+    pm.addEventListener('pointermove',e=>{
+      if(!down)return; const dx=e.clientX-startX;
+      if(Math.abs(dx)>6)moved=true;
+      if(moved){cur=wrap(base+dx); tr.style.transform='translateX('+cur+'px)';}
+    });
+    const end=e=>{
+      if(!down)return; down=false; pm.classList.remove('dragging');
+      /* stay paused briefly so the chosen logo can be seen, then resume */
+      clearTimeout(timer); timer=setTimeout(resume,1800);
+    };
+    pm.addEventListener('pointerup',end);
+    pm.addEventListener('pointercancel',end);
+    pm.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+    pm.addEventListener('mouseenter',()=>clearTimeout(timer));
+    pm.addEventListener('mouseleave',()=>{if(!down&&tr.style.animation==='none'){clearTimeout(timer);timer=setTimeout(resume,400);}});
+  });
+}
 function render(){
   /* Free the old film's decoder before swapping pages, so repeated
      navigation / language switches can't pile up frozen players. */
@@ -845,6 +880,7 @@ function render(){
   anim();
   initExplorer();
   initVideo();
+  initMarquee();
 }
 document.getElementById('lang').onclick=()=>{L=L==='pl'?'en':'pl';render();};
 document.getElementById('bg').onclick=()=>document.getElementById('links').classList.toggle('open');
