@@ -455,6 +455,12 @@ a.lg:hover{border-color:var(--cyan)}
  .proj-videos{gap:clamp(40px,6vh,56px)}
  .proj-video-head{width:100%}
 }
+/* 2-column projects 2026-12-20 */
+@media(min-width:761px){
+ .proj-videos{grid-template-columns:1fr 1fr;gap:36px 28px}
+ .proj-videos .viewer{width:100%}
+ .proj-videos .proj-video-head{width:100%}
+}
 </style>
 </head>
 <body>
@@ -524,6 +530,7 @@ const projectVideos=()=>'<div class="proj-videos">'
  +'<div><div class="proj-video-head"><span class="eyebrow" data-r>'+t('Projekt 1','Project 1')+'</span><h3 data-r>'+t('Zobacz stadion, zanim powstanie.','See the stadium before it is built.')+'</h3></div>'+viewer('film1')+'</div>'
  +'<div><div class="proj-video-head"><span class="eyebrow" data-r>'+t('Projekt 2','Project 2')+'</span><h3 data-r>'+t('Techniczny przekrój trybuny — konstrukcja krok po kroku.','Technical cross-section of a stand — the structure step by step.')+'</h3></div>'+viewer('projekt2')+'</div>'
  +'<div><div class="proj-video-head"><span class="eyebrow" data-r>'+t('Projekt 3','Project 3')+'</span><h3 data-r>'+t('Model 3D kompleksu akademii.','3D model of an academy complex.')+'</h3></div>'+viewer('projekt3')+'</div>'
+ +'<div><div class="proj-video-head"><span class="eyebrow" data-r>'+t('Akademia piłkarska','Football academy')+'</span><h3 data-r>'+t('Kompleks akademii z halą pneumatyczną i boiskami.','Academy complex with air dome and pitches.')+'</h3></div>'+viewer('akademia')+'</div>'
  +'<div><div class="proj-video-head"><span class="eyebrow" data-r>'+t('Projekt 4','Project 4')+'</span><h3 data-r>'+t('Od pustego terenu do gotowego obiektu.','From empty site to finished facility.')+'</h3></div>'+viewer('film2')+'</div></div>';
 
 /* Object explorer: tap a venue type, the stage image and caption change. */
@@ -587,7 +594,6 @@ projekty:()=>hd(t('Projekty','Projects'),t('Propozycje i realizacje.','Proposals
  +explorer()+'</div></section>'
  +'<section class="sec soft"><div class="wrap">'+secHead(t('Akademie piłkarskie — projektowanie i wykonawstwo','Football academies — design and construction'),t('Akademie piłkarskie — od projektu do realizacji.','Football academies — from design to delivery.'),'')
  +'<div class="g3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">'+fig('p_academy_night',t('Akademia piłkarska — kompleks boisk','Football academy — pitch complex'),t('Projekt akademii — faza projektowa','Academy project — design phase'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+fig('p_academy_dome',t('Akademia piłkarska z halą pneumatyczną','Football academy with air dome'),t('Projekt akademii — faza projektowa','Academy project — design phase'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+fig('p_wayside_celtic',t('Akademia piłkarska — kompleks boisk 4G','Football academy — 4G pitch complex'),t('Zrealizowany projekt','Completed project'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+'</div>'
- +'<div style="margin-top:clamp(28px,4vh,44px)"><div class="proj-video-head"><span class="eyebrow" data-r>'+t('Akademia piłkarska','Football academy')+'</span><h3 data-r>'+t('Kompleks akademii z halą pneumatyczną i boiskami.','Academy complex with air dome and pitches.')+'</h3></div>'+viewer('akademia')+'</div>'
  +'<p class="lead" data-r style="margin-top:20px">'+t('Specjalizujemy się nie tylko w halach pneumatycznych, ale także w obiektach sportowych, takich jak akademie piłkarskie. Oferujemy pełny zakres projektowania i wykonawstwa akademii piłkarskich — od koncepcji i wizualizacji, przez dokumentację projektową, po realizację inwestycji.','We specialise not only in air-supported domes, but also in sports facilities such as football academies. We offer the full scope of football academy design and construction — from concept and visualisation, through design documentation, to project delivery.')+'</p></div></section>'
  +'<section class="sec"><div class="wrap">'+secHead(t('Proponowane projekty','Proposed projects'),t('Nasze propozycje.','Our proposals.'),'')
  +'<div class="g3">'+PO().map(([k,h,s])=>fig(k,h,s,'#kontakt',t('Wyślij zapytanie','Send an enquiry'))).join('')+'</div></div></section>'
