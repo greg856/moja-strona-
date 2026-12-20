@@ -264,14 +264,16 @@ nav.main a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4p
   font-size:20px;letter-spacing:0;color:var(--white);border:1.5px solid var(--line);
   background:radial-gradient(circle at 32% 28%,rgba(var(--accent-rgb),.45),rgba(var(--accent-rgb),.1) 62%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px rgba(2,14,40,.4)}
-.v-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.v-btn{min-height:56px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);color:var(--white);
-  background:rgba(var(--accent-rgb),.12);font-size:13.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+.v-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.more-note{margin:18px 0 0 auto;max-width:520px;text-align:right;font-size:13px;line-height:1.55;color:var(--muted)}
+.more-note a{color:var(--cyan);font-weight:600;white-space:nowrap}
+.v-btn{min-height:34px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);color:var(--white);
+  background:rgba(var(--accent-rgb),.12);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:2;
   transition:background .25s,border-color .25s,box-shadow .25s}
 .v-btn:hover{background:rgba(var(--accent-rgb),.3);border-color:var(--cyan)}
 .v-btn.on{background:linear-gradient(120deg,var(--grad-a),var(--grad-b) 75%);border-color:transparent;
-  box-shadow:0 10px 28px rgba(var(--accent-rgb),.45)}
+  box-shadow:0 4px 14px rgba(var(--accent-rgb),.35)}
 @media(max-width:760px){
   /* Glass blur over a playing film is what made phones stutter/freeze:
      solid grounds on small screens, same look, far less GPU work. */
@@ -280,7 +282,7 @@ nav.main a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4p
   .v-cap{padding:20px 18px 22px}
   .v-head{flex-direction:column;align-items:flex-start}
   .v-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .v-btn{padding:0 10px;font-size:12.5px}
+  .v-btn{padding:0 12px;font-size:11.5px;min-height:34px}
 }
 
 /* ---------- object explorer ---------- */
@@ -595,6 +597,7 @@ const EX=()=>[
 ];
 const explorer=()=>'<div class="g4 explorer-grid">'+EX().map(([k,g,h,d])=>fig(k,h,d,'#projekty',t('Zobacz projekty','View projects'),g)).join('')+'</div>';
 
+const moreNote=()=>'<p class="more-note" data-r>'+t('Prezentujemy wybrane obiekty. Pełne portfolio i materiały architektoniczne udostępniamy na zapytanie.','We present selected venues. Our full portfolio and architectural materials are available on request.')+' <a href="#kontakt">'+t('Wyślij zapytanie →','Send an enquiry →')+'</a></p>';
 const P={
 home:()=>'<section class="hero"><div class="hero-bg" role="img" aria-label="'+t('Model stadionu w technologii modułowej — wizualizacja 3D/BIM','Stadium model in modular technology — 3D/BIM visualisation')+'"></div><div class="wrap hero-in"><div class="hero-copy">'
  +'<span class="eyebrow" data-r>'+t('Wyłączny partner Innovate Stadia Ltd w Polsce','Exclusive partner of Innovate Stadia Ltd in Poland')+'</span>'
@@ -637,13 +640,13 @@ inzynieria:()=>hd(t('Inżynieria','Engineering'),t('Kompozyty zamiast betonu.','
 projekty:()=>'<section class="ph"><div class="wrap"><span class="eyebrow" data-r>'+t('Projekty','Projects')+'</span><h1 data-r style="max-width:none">'+t('Propozycje i realizacje.','Proposals and delivered venues.')+'</h1><p class="lead" data-r style="max-width:none">'+t('Nasze propozycje oraz obiekty zrealizowane przez partnerów sieci Innovate Stadia.','Our proposals and venues delivered by partners in the Innovate Stadia network.')+'</p></div></section>'
  +'<section class="sec" style="padding-top:clamp(20px,3vh,36px);padding-bottom:clamp(20px,3vh,36px)"><div class="wrap"><nav class="cat-line" aria-label="'+t('Kategorie projektów','Project categories')+'"><a href="#projekty" data-go="stadiony-projekty">'+t('Stadiony','Stadiums')+'</a><a href="#projekty" data-go="trybuny-projekty">'+t('Trybuny','Stands')+'</a><a href="#projekty" data-go="hale-projekty">'+t('Hale pneumatyczne','Air-supported domes')+'</a><a href="#projekty" data-go="akademie-projekty">'+t('Akademie piłkarskie','Football academies')+'</a></nav></div></section>'
  +'<section class="sec soft" id="stadiony-projekty"><div class="wrap">'+secHead(t('Stadiony','Stadiums'),t('Koncepcja stadionu, planowanie i wizualizacja 3D/BIM.','Stadium concept, planning and 3D/BIM visualisation.'),t('Nasze propozycje oraz obiekty zrealizowane przez partnerów sieci Innovate Stadia.','Our proposals and venues delivered by partners in the Innovate Stadia network.'))
- +'<div class="g3">'+PO().filter(x=>['render','sketch'].includes(x[0])).map(([k,h,s2])=>fig(k,h,s2,'#kontakt',t('Wyślij zapytanie','Send an enquiry'))).join('')+PP().filter(x=>['arena','p_night'].includes(x[0])).map(([k,h,s2])=>fig(k,h,s2,'#partnerzy',t('Partnerzy','Partners'))).join('')+'</div></div></section>'
+ +'<div class="g3">'+PO().filter(x=>['render','sketch'].includes(x[0])).map(([k,h,s2])=>fig(k,h,s2,'#kontakt',t('Wyślij zapytanie','Send an enquiry'))).join('')+PP().filter(x=>['arena','p_night'].includes(x[0])).map(([k,h,s2])=>fig(k,h,s2,'#partnerzy',t('Partnerzy','Partners'))).join('')+'</div>'+moreNote()+'</div></section>'
  +'<section class="sec" id="trybuny-projekty"><div class="wrap">'+secHead(t('Trybuny','Stands'),t('Zadaszone trybuny modułowe — propozycje i realizacje partnerów.','Covered modular stands — proposals and partner deliveries.'),'')
- +'<div class="g3">'+PP().filter(x=>['p_stand2','stand','p_kiosk'].includes(x[0])).map(([k,h,s2])=>fig(k,h,s2,'#partnerzy',t('Partnerzy','Partners'))).join('')+'</div></div></section>'+'<section class="sec soft" id="hale-projekty"><div class="wrap">'+secHead(t('Hale pneumatyczne','Air-supported domes'),t('Wizualizacje hal oraz obiekty zrealizowane przez partnerów.','Dome visualisations and venues delivered by partners.'),'')
- +'<div class="g3">'+PO().filter(x=>x[0]==='hero').map(([k,h,s2])=>fig(k,h,'','#kontakt',t('Wyślij zapytanie','Send an enquiry'))).join('')+PP().filter(x=>['p_padel','p_ice','p_pool','dome'].includes(x[0])).map(([k,h,s2])=>fig(k,h,s2.replace(/<b class="by">.*?<\/b>/,''),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))).join('')+PO().filter(x=>x[0]==='p_hala_pneumatyczna').map(([k,h,s2])=>fig(k,h,s2,'#kontakt',t('Wyślij zapytanie','Send an enquiry'))).join('')+'</div></div></section>'
+ +'<div class="g3">'+PP().filter(x=>['p_stand2','stand','p_kiosk'].includes(x[0])).map(([k,h,s2])=>fig(k,h,s2,'#partnerzy',t('Partnerzy','Partners'))).join('')+'</div>'+moreNote()+'</div></section>'+'<section class="sec soft" id="hale-projekty"><div class="wrap">'+secHead(t('Hale pneumatyczne','Air-supported domes'),t('Wizualizacje hal oraz obiekty zrealizowane przez partnerów.','Dome visualisations and venues delivered by partners.'),'')
+ +'<div class="g3">'+PO().filter(x=>x[0]==='hero').map(([k,h,s2])=>fig(k,h,'','#kontakt',t('Wyślij zapytanie','Send an enquiry'))).join('')+PP().filter(x=>['p_padel','p_ice','p_pool','dome'].includes(x[0])).map(([k,h,s2])=>fig(k,h,s2.replace(/<b class="by">.*?<\/b>/,''),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))).join('')+PO().filter(x=>x[0]==='p_hala_pneumatyczna').map(([k,h,s2])=>fig(k,h,s2,'#kontakt',t('Wyślij zapytanie','Send an enquiry'))).join('')+'</div>'+moreNote()+'</div></section>'
  +'<section class="sec" id="akademie-projekty"><div class="wrap">'+secHead(t('Akademie piłkarskie — projektowanie i wykonawstwo','Football academies — design and construction'),t('Akademie piłkarskie — od projektu do realizacji.','Football academies — from design to delivery.'),'')
  +'<div class="g3 academy-grid">'+fig('p_academy_night',t('Akademia piłkarska — kompleks boisk','Football academy — pitch complex'),t('Projekt akademii — faza projektowa','Academy project — design phase'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+fig('p_academy_dome',t('Akademia piłkarska z halą pneumatyczną','Football academy with air dome'),t('Projekt akademii — faza projektowa','Academy project — design phase'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+fig('p_wayside_celtic',t('Akademia piłkarska — kompleks boisk 4G','Football academy — 4G pitch complex'),t('Zrealizowany projekt','Completed project'),'#kontakt',t('Wyślij zapytanie','Send an enquiry'))+'</div>'
- +'<p class="lead" data-r style="margin-top:20px;max-width:none">'+t('Specjalizujemy się nie tylko w halach pneumatycznych, ale także w obiektach sportowych, takich jak akademie piłkarskie. Oferujemy pełny zakres projektowania i wykonawstwa akademii piłkarskich — od koncepcji i wizualizacji, przez dokumentację projektową, po realizację inwestycji.','We specialise not only in air-supported domes, but also in sports facilities such as football academies. We offer the full scope of football academy design and construction — from concept and visualisation, through design documentation, to project delivery.')+'</p></div></section>'
+ +'<p class="lead" data-r style="margin-top:20px;max-width:none">'+t('Specjalizujemy się nie tylko w halach pneumatycznych, ale także w obiektach sportowych, takich jak akademie piłkarskie. Oferujemy pełny zakres projektowania i wykonawstwa akademii piłkarskich — od koncepcji i wizualizacji, przez dokumentację projektową, po realizację inwestycji.','We specialise not only in air-supported domes, but also in sports facilities such as football academies. We offer the full scope of football academy design and construction — from concept and visualisation, through design documentation, to project delivery.')+'</p>'+moreNote()+'</div></section>'
  +cta(),
 partnerzy:()=>hd(t('Partnerzy','Partners'),t('Sieć partnerów globalnych.','A global partner network.'),t('Wspólne doświadczenie międzynarodowe w projektowaniu i budowie aren.','Shared international experience in designing and building arenas.'))
  +'<section class="sec"><div class="wrap">'+logos()
