@@ -306,7 +306,7 @@ nav.main a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4p
 @media(max-width:920px){.ex-stage img[data-eximg="3"]{object-fit:contain;background:#2c4423}}
 /* Air-dome interior photo Greg supplied (16:9): whole hall in frame
    at original proportions, no zoom/crop on any screen size. */
-.ex-stage img[data-eximg="2"]{object-fit:contain;background:#16301f}
+.ex-stage img[data-eximg="2"]{object-fit:cover}
 .ex-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--ink-rgb),.12),transparent 40%,transparent 62%,rgba(var(--ink-rgb),.5) 100%)}
 .ex-cap{position:absolute;left:28px;right:28px;bottom:24px;z-index:2}
 @media(max-width:920px){.ex-stage{min-height:340px;order:-1}.ex-cap{left:20px;right:20px;bottom:20px}}
@@ -481,7 +481,7 @@ a.lg:hover{border-color:var(--cyan)}
 .explorer-grid .cap h3{min-height:2.4em}
 .explorer-grid .cap small{min-height:6.2em}
 .explorer-grid .cap .go{margin-top:auto;padding-top:12px}
-.explorer-grid .pcard:nth-child(3) .fig img{object-fit:contain;background:#16301f}
+.explorer-grid .pcard:nth-child(3) .fig img{object-fit:cover}
 @media(max-width:760px){.explorer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.explorer-grid .cap small{min-height:0}}
 @media(max-width:560px){.explorer-grid{grid-template-columns:minmax(0,1fr)}.explorer-grid .cap h3{min-height:0}}
 </style>
@@ -507,9 +507,8 @@ const cta=()=>'<section class="cta-band"><img class="bgimg" src="'+IMG.arena+'" 
 const hd=(e,h,l)=>'<section class="ph"><div class="wrap"><span class="eyebrow" data-r>'+e+'</span><h1 data-r>'+h+'</h1><p class="lead" data-r>'+l+'</p></div></section>';
 const fig=(k,h,s,href,go,goId)=>{const inner='<div class="fig"><img src="'+IMG[k]+'" alt="'+h+'" loading="lazy"></div><div class="cap"><h3>'+h+'</h3>'+(s?'<small>'+s+'</small>':'')+(go?'<span class="go">'+go+' →</span>':'')+'</div>';
  return href?'<a class="pcard" data-r href="'+href+'"'+(goId?' data-go="'+goId+'"':'')+'>'+inner+'</a>':'<div class="pcard" data-r>'+inner+'</div>';};
-const BY=()=>t('Obiekty partnerów Innovate Stadia Systems Poland','Partner venues of Innovate Stadia Systems Poland');
 const PO=()=>[['hero',t('Sportowa Arena Warszawa','Warsaw Sports Arena'),t('Wizualizacja hali pneumatycznej','Air-supported dome visualisation')],['p_hala_pneumatyczna',t('Nowa koncepcja hali pneumatycznej dla klienta','New air-supported dome concept for a client'),t('Przyszły projekt','Future project')],['render',t('Koncepcja stadionu','Stadium concept'),t('Wizualizacja w modelu 3D/BIM','Visualisation from a 3D/BIM model')],['sketch',t('Plan stadionu','Stadium plan'),t('Rzut z góry — plan obiektu','Plan view of the venue')]];
-const PP=()=>[['p_padel',t('Hala pneumatyczna nad kortami padel','Air-supported dome over padel courts'),'Klaipėdos Padelio Arena'],['p_night',t('Stadion z zadaszonymi trybunami — widok nocny','Stadium with covered stands — night view'),t('Widok nocny obiektu','Night view of the venue')],['p_stand2',t('Trybuna z zadaszeniem i zapleczem handlowym','Covered stand with retail units'),t('Zadaszona trybuna z pawilonami usługowymi','Covered stand with service pavilions')],['p_ice',t('Lodowisko pod halą pneumatyczną','Ice rink under an air-supported dome'),t('Hala z siatkami ochronnymi i oświetleniem','Dome with protective netting and lighting')],['p_pool',t('Basen pod halą pneumatyczną','Swimming pool under an air-supported dome'),t('Całoroczny basen w hali','Year-round pool in a dome')],['arena',t('Stadion z zadaszonymi trybunami','Stadium with covered stands'),t('Modułowe, zadaszone trybuny','Modular covered stands')],['dome',t('Hala pneumatyczna','Air-supported dome'),t('Całoroczna hala nad boiskiem','Year-round dome over the pitch')],['stand',t('Trybuna modułowa','Modular stand'),t('Prefabrykacja, zadaszenie, przeszklenie','Prefabrication, canopy, glazing')],['p_kiosk',t('Pawilon modułowy','Modular pavilion'),t('Wizualizacja modułowego pawilonu usługowego','Visualisation of a modular service pavilion')]].map(([k,h,d])=>[k,h,d+'<b class="by">'+BY()+'</b>']);
+const PP=()=>[['p_padel',t('Hala pneumatyczna nad kortami padel','Air-supported dome over padel courts'),'Klaipėdos Padelio Arena'],['p_night',t('Stadion z zadaszonymi trybunami — widok nocny','Stadium with covered stands — night view'),t('Widok nocny obiektu','Night view of the venue')],['p_stand2',t('Trybuna z zadaszeniem i zapleczem handlowym','Covered stand with retail units'),t('Zadaszona trybuna z pawilonami usługowymi','Covered stand with service pavilions')],['p_ice',t('Lodowisko pod halą pneumatyczną','Ice rink under an air-supported dome'),t('Hala z siatkami ochronnymi i oświetleniem','Dome with protective netting and lighting')],['p_pool',t('Basen pod halą pneumatyczną','Swimming pool under an air-supported dome'),t('Całoroczny basen w hali','Year-round pool in a dome')],['arena',t('Stadion z zadaszonymi trybunami','Stadium with covered stands'),t('Modułowe, zadaszone trybuny','Modular covered stands')],['dome',t('Hala pneumatyczna','Air-supported dome'),t('Całoroczna hala nad boiskiem','Year-round dome over the pitch')],['stand',t('Trybuna modułowa','Modular stand'),t('Prefabrykacja, zadaszenie, przeszklenie','Prefabrication, canopy, glazing')],['p_kiosk',t('Pawilon modułowy','Modular pavilion'),t('Wizualizacja modułowego pawilonu usługowego','Visualisation of a modular service pavilion')]];
 const NEWS=[
  {img:'news_svb',datePl:'1–2 października 2026',dateEn:'1–2 October 2026',
   titlePl:'Innovate Stadia na SVB LIVE 2026 w Liverpoolu — Everton',
@@ -594,7 +593,7 @@ home:()=>'<section class="hero"><div class="hero-bg" role="img" aria-label="'+t(
  +'<div class="g3">'+[[t('Inwestorzy','Investors'),t('Krótszy czas realizacji dzięki prefabrykacji off-site.','Shorter delivery thanks to off-site prefabrication.')],[t('Architekci','Architects'),t('Modelowanie 3D/BIM i przeliczenia konstrukcyjne SPS.','3D/BIM modelling and SPS structural calculations.')],[t('Samorządy','Municipalities'),t('Trybuny i hale klasy UEFA/FIFA z mniejszym śladem węglowym.','UEFA/FIFA-class stands and halls with a smaller carbon footprint.')]].map(([h,p])=>'<a class="card" data-r href="#kontakt"><h3 style="margin-top:0">'+h+'</h3><p>'+p+'</p><span class="go">'+t('Wyślij zapytanie','Send an enquiry')+' →</span></a>').join('')+'</div></div></section>'
  +'<section class="sec soft"><div class="wrap">'+secHead(t('Realizacje partnerów','Partner projects'),t('Obiekty zrealizowane przez naszych partnerów.','Venues delivered by our partners.'),'')
  +'<div class="showcase">'+PP().filter(x=>['p_padel','p_night','p_stand2'].includes(x[0])).map(([k,h,s])=>fig(k,h,s,'#projekty',t('Zobacz projekty','View projects'))).join('')+'</div>'
- +'<div class="btns" data-r><a class="btn" href="#projekty">'+t('Wszystkie projekty','All projects')+'</a></div></div></section>'
+ +'<div class="btns" data-r><a class="btn" href="#projekty">'+t('Portfolio','Portfolio')+'</a></div></div></section>'
  +'<section class="sec"><div class="wrap">'+secHead(t('Aktualności','News'),t('Wydarzenia i konferencje.','Events and conferences.'),'')+newsCards(true)
  +'<div class="btns" data-r><a class="btn" href="#aktualnosci">'+t('Wszystkie aktualności','All news')+'</a></div></div></section>'
  +'<section class="sec" style="padding-top:0"><div class="wrap">'+secHead(t('Partnerzy','Partners'),t('Globalna sieć, lokalne wykonanie.','A global network, local delivery.'),'')+logos()+'</div></section>'+cta(),
