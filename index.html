@@ -582,14 +582,14 @@ const NEWS=[
   textPl:'Nasz zespół osobiście odwiedził naszego partnera, firmę ALEHALE — partnera w konstrukcjach stalowych i nie tylko. Zostaliśmy ciepło przyjęci i jesteśmy pod ogromnym wrażeniem profesjonalizmu, zaplecza i merytoryki firmy. To naprawdę rzetelny partner. Imponujące możliwości technologiczne pozwalają na stałą współpracę i szerokie zastosowanie materiałów kompozytowych.',
   textEn:'Our team personally visited our partner, ALEHALE — our partner for steel structures and more. We were warmly welcomed and were hugely impressed by the company’s professionalism, facilities and expertise. It is a truly reliable partner. Its impressive technological capabilities enable lasting cooperation and a wide range of applications for composite materials.',
   link:'https://alehale.pl/konstrukcje-stalowe/'},
- {img:'news_tilea',datePl:'Kwiecień 2026',dateEn:'April 2026',
+ {img:'news_tilea',video:'tilea',datePl:'Kwiecień 2026',dateEn:'April 2026',
   titlePl:'Wizyta w siedzibie Tilea',
   titleEn:'Visit to the Tilea headquarters',
   textPl:'Ekipa Innovate Stadia Systems Poland odwiedziła w kwietniu siedzibę firmy Tilea Systems, aby przyjrzeć się możliwościom i zobaczyć fabrykę z bliska. Profesjonalizm i skala zakładu zrobiły na nas ogromne wrażenie — to jedna z najlepszych fabryk w tej branży w Europie. Jesteśmy zaszczyceni, że możemy współpracować z takim partnerem.',
   textEn:'In April, the Innovate Stadia Systems Poland team visited the Tilea Systems headquarters to explore the possibilities and see the factory up close. The professionalism and scale of the plant made a huge impression on us — it is one of the best factories in this industry in Europe. We are honoured to be able to work with such a partner.',
   link:''}
 ];
-const newsVideo=(n)=>'<figure class="viewer news-viewer"><div class="v-stage"><video class="stadium-video" data-film="'+n.video+'" data-autoplay="1" poster="'+IMG[n.img]+'" autoplay muted loop playsinline preload="auto" aria-label="'+t('Film: wizyta w firmie partnerskiej ALEHALE.','Film: visit to our partner company ALEHALE.')+'"></video></div></figure>';
+const newsVideo=(n)=>'<figure class="viewer news-viewer"><div class="v-stage"><video class="stadium-video" data-film="'+n.video+'" data-autoplay="1" poster="'+IMG[n.img]+'" autoplay muted loop playsinline preload="auto" aria-label="'+t('Film: '+n.titlePl+'.','Film: '+n.titleEn+'.')+'"></video></div></figure>';
 const newsCards=(more)=>'<div class="news-grid">'+NEWS.map(n=>'<article class="news-card" data-r>'+(n.video?newsVideo(n):'<div class="news-photo"><img src="'+IMG[n.img]+'" alt="'+t(n.titlePl,n.titleEn)+'" loading="lazy"></div>')+'<div class="news-body"><div class="news-date">'+t(n.datePl,n.dateEn)+'</div><h3>'+t(n.titlePl,n.titleEn)+'</h3><p>'+t(n.textPl,n.textEn)+'</p>'+(n.link?'<a class="news-link" href="'+n.link+'" target="_blank" rel="noopener">'+t('Zobacz więcej ↗','Read more ↗')+'</a>':(more?'<a class="news-link" href="#aktualnosci">'+t('Wszystkie aktualności →','All news →')+'</a>':''))+'</div></article>').join('')+'</div>';
 const secHead=(e,h,l)=>'<div class="sec-head"><div><span class="eyebrow" data-r>'+e+'</span><h2 data-r>'+h+'</h2></div>'+(l?'<p class="lead" data-r>'+l+'</p>':'<span></span>')+'</div>';
 
@@ -716,8 +716,8 @@ function initOneVideo(v){
     if(filmLoaded||filmLoading)return; filmLoading=true;
     try{
       const wide=innerWidth>900 && !matchMedia('(pointer: coarse)').matches;
-      const base={'film1':'projekt1-model-3d','film2':'zobacz-swoj-projekt','film3':'projekt3-stadion-lekkoatletyczny','film4':'projekt4-stadion-zuzlowy','projekt2':'projekt2-przekroj','projekt3':'projekt3-akademia-model-smooth','akademia':'akademia-film','alehale':'alehale-flash'}[v.dataset.film]||'projekt1-model-3d';
-      const files=base==='alehale-flash'?[1,2,3,4].map(i=>'assets/'+base+'.mp4.b64.part'+i+'.txt'):base==='projekt3-akademia-model-smooth'?(wide?[1,2,3,4].map(i=>'assets/'+base+'.mp4.b64.part'+i+'.txt'):[1,2].map(i=>'assets/'+base+'-mobile.mp4.b64.part'+i+'.txt')):(wide?[1,2,3,4].map(i=>'assets/'+base+'.mp4.b64.part'+i+'.txt'):['assets/'+base+'-mobile.mp4.b64.txt']);
+      const base={'film1':'projekt1-model-3d','film2':'zobacz-swoj-projekt','film3':'projekt3-stadion-lekkoatletyczny','film4':'projekt4-stadion-zuzlowy','projekt2':'projekt2-przekroj','projekt3':'projekt3-akademia-model-smooth','akademia':'akademia-film','alehale':'alehale-flash','tilea':'tilea-flash'}[v.dataset.film]||'projekt1-model-3d';
+      const files=(base==='alehale-flash'||base==='tilea-flash')?[1,2,3,4].map(i=>'assets/'+base+'.mp4.b64.part'+i+'.txt'):base==='projekt3-akademia-model-smooth'?(wide?[1,2,3,4].map(i=>'assets/'+base+'.mp4.b64.part'+i+'.txt'):[1,2].map(i=>'assets/'+base+'-mobile.mp4.b64.part'+i+'.txt')):(wide?[1,2,3,4].map(i=>'assets/'+base+'.mp4.b64.part'+i+'.txt'):['assets/'+base+'-mobile.mp4.b64.txt']);
       const b64=(await Promise.all(files.map(async f=>(await (await fetch(f)).text()).trim()))).join('');
       const bin=atob(b64); const bytes=new Uint8Array(bin.length);
       for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
